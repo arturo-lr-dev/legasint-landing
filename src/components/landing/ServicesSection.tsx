@@ -7,6 +7,7 @@ import { useMotionEnabled } from './motion';
 import { dispatchStagger, dispatchStaggerItem, dispatchViewport } from '@/lib/animations';
 import { trackEvent } from '@/lib/analytics';
 import { homeCopy, type Locale } from '@/i18n/home-copy';
+import { SPECIALTY_LINKS_ES } from '@/lib/service-links';
 
 const MotionServiceLink = motion.create(Link);
 
@@ -113,6 +114,24 @@ export default function ServicesSection({ locale = 'es' }: { locale?: Locale }) 
               </Link>
             ))}
           </div>
+        )}
+
+        {locale === 'es' && (
+          <nav className="dispatch-services__specialties" aria-labelledby="services-specialties-title">
+            <h3 id="services-specialties-title">Especialidades</h3>
+            <ul>
+              {SPECIALTY_LINKS_ES.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    onClick={() => trackEvent('service_click', { event_category: 'navigation', event_label: `home_specialty${link.href.replace(/\//g, '_')}` })}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         )}
 
         <Link href={servicesHref} className="dispatch-text-link dispatch-services__all">
