@@ -3,13 +3,14 @@
 import ContactForm from '@/components/ContactForm';
 import FaqSection from '@/components/landing/FaqSection';
 import ServiceHero from '@/components/landing/ServiceHero';
+import Link from 'next/link';
 import type { Locale } from '@/i18n/home-copy';
 
 const content = {
   es: {
-    heroTitle: 'ERP a medida para empresas',
+    heroTitle: 'Software ERP a medida para pymes',
     heroDescription: 'Software de gestión empresarial diseñado específicamente para tus procesos. Ventas, compras, almacén, producción, RRHH y finanzas integrados en un solo sistema.',
-    primaryCta: 'Solicitar presupuesto',
+    primaryCta: 'Pedir diagnóstico gratuito',
     secondaryCta: 'Hablar con nosotros',
     secondaryHref: '/contacto',
     problemTitle: '¿Tu ERP actual no encaja con tu negocio?',
@@ -46,15 +47,17 @@ const content = {
     faqTitle: 'Preguntas frecuentes sobre ERP a medida',
     faqSubtitle: 'Coste, plazos, migración, integraciones y mantenimiento.',
     faq: [
+      { question: '¿Qué es un ERP a medida?', answer: 'Es un software de gestión diseñado a partir del proceso de tu empresa, no un producto genérico que adaptas como puedes. Reúne ventas, compras, almacén, producción y finanzas con las pantallas, los campos y las reglas que usa tu equipo.' },
       { question: '¿Cuánto cuesta un ERP a medida?', answer: 'Depende del número de módulos e integraciones. Proyectos típicos van desde 15.000 € para un ERP básico de 3-4 módulos hasta 60.000 € o más para sistemas complejos con producción y multi-almacén. Tras la primera sesión te damos presupuesto cerrado.' },
       { question: '¿Cuánto tiempo tarda en estar listo?', answer: 'Un MVP funcional suele estar listo en 3-4 meses. Un ERP completo con todos los módulos puede llevar 6-12 meses, pero entregamos valor desde el primer mes con módulos funcionales.' },
       { question: '¿Migráis datos de nuestro sistema actual?', answer: 'Sí. Migramos datos desde Excel, Access, ERPs legacy (Sage, SAP Business One, Navision, Odoo...) o cualquier base de datos. Limpiamos, transformamos y validamos la información antes de la migración.' },
       { question: '¿Se integra con otras herramientas?', answer: 'Sí. Integramos con ecommerce, TPV, bancos, agencias de transporte, SII, facturación electrónica, CRMs y cualquier API externa que uses.' },
       { question: '¿Quién mantiene el sistema después?', answer: 'Ofrecemos mantenimiento evolutivo: soporte técnico, copias de seguridad, actualizaciones de seguridad y nuevas funcionalidades bajo demanda.' },
       { question: '¿Es mejor un ERP a medida o uno estándar como SAP u Odoo?', answer: 'Si tus procesos son estándar y no necesitas personalización, un ERP SaaS puede ser más barato. Pero si tienes procesos únicos, necesitas integraciones complejas o quieres escalar sin depender de licencias, el ERP a medida suele ser más rentable a medio plazo.' },
+      { question: '¿Puedo mejorar mi ERP actual en lugar de cambiarlo?', answer: 'Muchas veces, sí. Si el problema es que tu ERP no comparte datos con el ecommerce, el CRM o las hojas de cálculo, puede bastar con integrarlos. En el diagnóstico gratuito de 30 minutos revisamos tu caso y te decimos qué opción tiene sentido.' },
     ],
     formTitle: '¿Hablamos de tu ERP?',
-    formSubtitle: 'Cuéntanos qué necesitas y te preparamos una propuesta sin compromiso.',
+    formSubtitle: 'Cuéntanos cómo trabajáis hoy. En el diagnóstico gratuito de 30 minutos detectamos el principal cuello de botella y te decimos qué opción tiene sentido, sin compromiso.',
   },
   en: {
     heroTitle: 'Custom ERP Development',
@@ -108,6 +111,38 @@ const content = {
   },
 };
 
+const esGuide = {
+  whatTitle: '¿Qué es un ERP a medida?',
+  whatParagraphs: [
+    'Un ERP a medida es un software de gestión hecho para cómo trabaja tu empresa. Reúne pedidos, stock, compras, producción y facturación en un solo sistema, con las pantallas, los campos y las reglas de tu proceso. No compras una licencia y adaptas la empresa al programa: el programa se diseña a partir de tu operación.',
+    'Lo que cambia en el día a día es que cada dato se escribe una vez. El pedido que registra el equipo comercial llega a almacén, a expedición y a facturación sin que nadie lo vuelva a copiar en otra hoja.',
+  ],
+  signalsTitle: 'Señales de que tu empresa necesita un ERP a medida',
+  signals: [
+    'Los pedidos se gestionan entre Excel, correo y WhatsApp, y para saber en qué punto está cada uno hay que preguntar.',
+    'El stock del programa no coincide con el del almacén y se cuenta a mano antes de comprometer una entrega.',
+    'Los mismos datos se copian a mano entre el ERP, la tienda online y la facturación.',
+    'Tu ERP actual obliga a dar rodeos: hojas paralelas para todo lo que el programa no contempla.',
+    'Cada cambio en el software depende de un proveedor que tarda meses en responder.',
+  ],
+  compareTitle: 'ERP a medida o ERP estándar: cuándo compensa cada uno',
+  compareSubtitle: 'Los ERP más utilizados en pymes (SAP Business One, Odoo, Sage, Microsoft Dynamics…) cubren bien los procesos comunes. La pregunta es cuánto de tu operación se queda fuera.',
+  compare: [
+    { title: 'ERP estándar', description: 'Licencia por usuario y puesta en marcha rápida. Encaja si tus procesos son los habituales y puedes adaptarte al programa.' },
+    { title: 'ERP estándar personalizado', description: 'Un ERP de mercado con módulos o desarrollos añadidos. Sirve cuando lo que falta es poco y el producto se puede ampliar sin romper sus actualizaciones.' },
+    { title: 'ERP a medida', description: 'Diseñado para tu proceso. Compensa cuando tu forma de trabajar es lo que te diferencia, necesitas integraciones complejas o no quieres depender de licencias.' },
+    { title: 'Conectar lo que ya tienes', description: 'A veces no hace falta un ERP nuevo: basta con que tu ERP, tu ecommerce y tus hojas de cálculo compartan datos. Si es tu caso, te lo diremos.' },
+  ],
+  relatedTitle: 'Servicios relacionados',
+  relatedSubtitle: 'Un ERP rara vez trabaja solo. Esto es lo que suele ir a su lado.',
+  related: [
+    { href: '/software-a-medida', title: 'Software a medida', description: 'Herramientas internas que no son un ERP: portales de clientes, gestión de pedidos o aplicaciones web para tu equipo.' },
+    { href: '/servicios#apis', title: 'APIs e integraciones', description: 'Conecta el ERP con tu ecommerce, tu CRM, bancos o agencias de transporte sin copiar datos a mano.' },
+    { href: '/automatizacion-ia', title: 'Automatización e IA', description: 'Lectura de documentos, clasificación de entradas y tareas repetitivas dentro de tus herramientas, con revisión humana donde haga falta.' },
+    { href: '/cto-as-a-service', title: 'Consultoría y CTO externo', description: 'Si aún no tienes claro si te conviene un ERP a medida o uno estándar, te ayudamos a decidir con criterio de negocio.' },
+  ],
+};
+
 export default function ErpPageContent({ locale = 'es' }: { locale?: Locale }) {
   const copy = content[locale];
 
@@ -133,6 +168,47 @@ export default function ErpPageContent({ locale = 'es' }: { locale?: Locale }) {
           </div>
         </div>
       </section>
+
+      {locale === 'es' && (
+        <>
+          <section className="dispatch-section dispatch-erp-problem" aria-labelledby="erp-what-title">
+            <div className="dispatch-container">
+              <h2 id="erp-what-title" className="dispatch-display">{esGuide.whatTitle}</h2>
+              <div>
+                {esGuide.whatParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+            </div>
+          </section>
+
+          <section className="dispatch-section dispatch-erp-problem" aria-labelledby="erp-signals-title">
+            <div className="dispatch-container">
+              <h2 id="erp-signals-title" className="dispatch-display">{esGuide.signalsTitle}</h2>
+              <div>
+                <ul className="list-disc space-y-2 pl-5">
+                  {esGuide.signals.map((signal) => <li key={signal}>{signal}</li>)}
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section className="dispatch-section dispatch-sectors" aria-labelledby="erp-compare-title">
+            <div className="dispatch-container">
+              <div className="dispatch-section-heading">
+                <h2 id="erp-compare-title" className="dispatch-display">{esGuide.compareTitle}</h2>
+                <p>{esGuide.compareSubtitle}</p>
+              </div>
+              <div className="dispatch-erp-modules">
+                {esGuide.compare.map((option) => (
+                  <article key={option.title}>
+                    <h3>{option.title}</h3>
+                    <p>{option.description}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
 
       <section className="dispatch-section dispatch-sectors" aria-labelledby="erp-modules-title">
         <div className="dispatch-container">
@@ -193,6 +269,27 @@ export default function ErpPageContent({ locale = 'es' }: { locale?: Locale }) {
         id="erp-faq"
         split
       />
+
+      {locale === 'es' && (
+        <section className="dispatch-section dispatch-sectors" aria-labelledby="erp-related-title">
+          <div className="dispatch-container">
+            <div className="dispatch-section-heading">
+              <h2 id="erp-related-title" className="dispatch-display">{esGuide.relatedTitle}</h2>
+              <p>{esGuide.relatedSubtitle}</p>
+            </div>
+            <div className="dispatch-erp-modules">
+              {esGuide.related.map((item) => (
+                <article key={item.href}>
+                  <h3>
+                    <Link href={item.href}>{item.title}</Link>
+                  </h3>
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section id={locale === 'en' ? 'quote' : 'presupuesto'} className="dispatch-diagnostic scroll-mt-24" aria-label={copy.formTitle}>
         <div className="dispatch-container dispatch-diagnostic__inner">
