@@ -87,7 +87,7 @@ export const Header: React.FC = () => {
     pathname === '/privacy-policy' ||
     !!pathname?.startsWith('/blog/en');
   const isBlogPage = !!pathname?.startsWith('/blog');
-  const isHome = pathname === '/' || pathname === '/en' || pathname === '/servicios' || pathname === '/services' || pathname === '/erp-a-medida' || pathname === '/custom-erp' || !!pathname?.startsWith('/blog');
+  const isHome = pathname === '/' || pathname === '/en' || pathname === '/diagnostico' || pathname === '/en/diagnostico' || pathname === '/servicios' || pathname === '/services' || pathname === '/erp-a-medida' || pathname === '/custom-erp' || !!pathname?.startsWith('/blog');
 
   const homeHref = isEnglish ? '/en' : '/';
   const servicesHref = isEnglish ? '/services' : '/servicios';
@@ -101,14 +101,7 @@ export const Header: React.FC = () => {
     { href: blogHref, label: 'Blog', active: isBlogPage },
   ];
 
-  const diagnosticHref =
-    pathname === '/' || pathname === '/en'
-      ? '#diagnostico'
-      : pathname === '/servicios' || pathname === '/services'
-        ? '#formulario'
-        : isEnglish
-          ? '/en#diagnostico'
-          : '/#diagnostico';
+  const diagnosticHref = isEnglish ? '/en/diagnostico' : '/diagnostico';
   const diagnosticLabel = isEnglish ? 'Free assessment' : 'Diagnóstico gratuito';
   const mobileDiagnosticLabel = isEnglish ? diagnosticLabel : 'Diagnóstico';
 
@@ -123,6 +116,8 @@ export const Header: React.FC = () => {
     const path = pathname || '/';
 
     if (path === '/' || path === '/en') return targetLocale === 'en' ? '/en' : '/';
+    if (path === '/diagnostico' || path === '/en/diagnostico')
+      return targetLocale === 'en' ? '/en/diagnostico' : '/diagnostico';
     if (path === '/servicios' || path === '/services')
       return targetLocale === 'en' ? '/services' : '/servicios';
     if (path === '/erp-a-medida' || path === '/custom-erp')

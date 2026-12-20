@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { GA_EVENTS, trackEvent, trackOutboundContact } from '@/lib/analytics';
 import { homeCopy, type Locale } from '@/i18n/home-copy';
 import HeroProcessVisual from './HeroProcessVisual';
@@ -20,13 +21,13 @@ export default function AnimatedLanding({ locale = 'es' }: { locale?: Locale }) 
 
       <div className="dispatch-machine-hero__actions">
         <div className="dispatch-actions">
-          <a
-            href="#diagnostico"
+          <Link
+            href={locale === 'en' ? '/en/diagnostico' : '/diagnostico'}
             onClick={() => trackEvent(GA_EVENTS.CONTACT_CLICK, { event_category: 'lead', event_label: 'home_hero_diagnostic' })}
             className="dispatch-button"
           >
             {t.primaryCta}
-          </a>
+          </Link>
           <a
             href="#casos"
             onClick={() => trackEvent('case_study_click', { event_category: 'navigation', event_label: 'home_hero_cases' })}

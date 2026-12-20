@@ -468,9 +468,9 @@ El formulario reutiliza `ContactForm` en variante `diagnostic`: superficie de pa
 ### Contenido e i18n
 
 - `src/i18n/home-copy.ts` contiene el contenido principal ES/EN y las nuevas colecciones `sectors`, `fit` y `diagnostic`. `HeroProcessVisual` mantiene `processCopy` bilingüe para selector, cuatro fases, texto de estado, fuentes, resultados y replay.
-- Los layouts establecen `html lang="es"` y `html lang="en"`, metadatos, canonical y alternates. Los enlaces de idioma conservan la home, servicios o ERP equivalente: `/servicios` ↔ `/services` y `/erp-a-medida` ↔ `/custom-erp`. En blog se preservan índice, tag o slug alternativo disponible entre `/blog` y `/blog/en`.
-- `CookieConsent` detecta inglés cuando `pathname` empieza por `/en` o `/blog/en`, y también en `/services` y `/custom-erp`; usa español en el resto. La variante `dispatch-cookie` se activa en las seis rutas de home/servicios/ERP y en todo `/blog`.
-- Las anclas incluyen `#diagnostico`, `#casos`, `#sectores` y `#faq` en ambos idiomas. Servicios enlaza a `/servicios` o `/services` con los ids `software`, `apis`, `ia` y `consultoria`; ERP usa `#presupuesto` y `#quote`.
+- Los layouts establecen `html lang="es"` y `html lang="en"`, metadatos, canonical y alternates. Los enlaces de idioma conservan la home, diagnóstico, servicios o ERP equivalente: `/diagnostico` ↔ `/en/diagnostico`, `/servicios` ↔ `/services` y `/erp-a-medida` ↔ `/custom-erp`. En blog se preservan índice, tag o slug alternativo disponible entre `/blog` y `/blog/en`.
+- `CookieConsent` detecta inglés cuando `pathname` empieza por `/en` o `/blog/en`, y también en `/services` y `/custom-erp`; usa español en el resto. La variante `dispatch-cookie` se activa en las ocho rutas de home/diagnóstico/servicios/ERP y en todo `/blog`.
+- El diagnóstico tiene página propia en `/diagnostico` y `/en/diagnostico`; los CTA principales navegan a esa ruta. Las anclas de la home incluyen `#casos`, `#sectores` y `#faq` en ambos idiomas. Servicios enlaza a `/servicios` o `/services` con los ids `software`, `apis`, `ia` y `consultoria`; ERP usa `#presupuesto` y `#quote`.
 - La oferta se mantiene como “Diagnóstico gratuito de 30 minutos” / “Free 30-minute assessment”. El aside explica entregables concretos sin prometer resultados comerciales no verificados.
 - La prueba visual sigue siendo procesos descritos y proyectos reales. No se añaden cifras de impacto, testimonios, clientes, precios o plazos no verificados.
 
@@ -483,8 +483,8 @@ El rediseño no altera la taxonomía ni el momento de conversión. `trackEvent` 
 | `contact_click` | CTA de diagnóstico del hero (`home_hero_diagnostic`) y header (`header_desktop` / `header_mobile`) |
 | `case_study_click` | CTA secundario del hero (`home_hero_cases`) y acceso a proyectos; el panel de escena ya no contiene enlace a Cronos |
 | `service_click` | Filas de servicio, con `home_<id>` |
-| `whatsapp_click` | WhatsApp del hero (`home_hero`) y aside (`home_diagnostic_aside`) |
-| `form_start` | Primer cambio real del formulario, una vez por montaje, en `home_es_form` / `home_en_form` |
+| `whatsapp_click` | WhatsApp del hero (`home_hero`) y página de diagnóstico (`diagnostic_page_aside`) |
+| `form_start` | Primer cambio real del formulario, una vez por montaje, en `diagnostic_es_form` / `diagnostic_en_form` |
 | `generate_lead` | Solo después de `data.success` de Web3Forms |
 | `conversion` de Google Ads | Solo después del mismo envío correcto, con `AW-18414116550` |
 | `linkedin_click` / `instagram_click` | Accesos sociales flotantes |
@@ -524,6 +524,7 @@ En QA se bloquea analítica y se simula Web3Forms; la conversión se comprueba e
 | Encaje estándar / a medida | `src/components/landing/FitSection.tsx` |
 | Proceso | `src/components/landing/ProcessSection.tsx` |
 | FAQ | `src/components/landing/FaqSection.tsx` |
+| Página de diagnóstico y formulario | `src/components/landing/DiagnosticPageContent.tsx`; rutas `src/app/(es)/diagnostico/page.tsx` y `src/app/(en)/en/diagnostico/page.tsx` |
 | Entregables del diagnóstico y WhatsApp | `src/components/landing/DiagnosticAside.tsx` |
 | Compromiso social | `src/components/landing/SocialSection.tsx` |
 | Formulario, validación y conversión | `src/components/ContactForm.tsx` |
@@ -540,7 +541,7 @@ En QA se bloquea analítica y se simula Web3Forms; la conversión se comprueba e
 ## Do's and Don'ts
 
 ### Do:
-- **Do** limitar `dispatch-home`, `dispatch-header`, `dispatch-mobile-menu` y `dispatch-cookie` a `/`, `/en`, `/servicios`, `/services`, `/erp-a-medida`, `/custom-erp` y todo `/blog`.
+- **Do** limitar `dispatch-home`, `dispatch-header`, `dispatch-mobile-menu` y `dispatch-cookie` a `/`, `/en`, `/diagnostico`, `/en/diagnostico`, `/servicios`, `/services`, `/erp-a-medida`, `/custom-erp` y todo `/blog`.
 - **Do** mantener el hero oscuro, la línea 3D y el orden actual de secciones en ambos idiomas.
 - **Do** conservar la variante editorial del blog con `circuit-dark` solo en héroes, lectura en papel y separación server/client.
 - **Do** usar `ServiceHero variant="services"` con catálogo y `variant="erp"` con red radial, manteniendo la animación original de documentos solo en la home.

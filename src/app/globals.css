@@ -2417,7 +2417,7 @@ html.lenis body {
   color: #f5f7fa;
 }
 
-.dispatch-diagnostic-aside h2 {
+.dispatch-diagnostic-aside h1 {
   max-width: 12ch;
   font-family: var(--font-barlow-condensed), sans-serif;
   font-size: 46px;
@@ -2467,12 +2467,34 @@ html.lenis body {
     gap: 40px;
   }
 
-  .dispatch-diagnostic-aside h2 {
+  .dispatch-diagnostic-aside h1 {
     max-width: 16ch;
   }
 }
 
+.dispatch-diagnostic-page {
+  min-height: 100svh;
+  background: var(--dispatch-ink);
+}
+
+.dispatch-diagnostic-page .dispatch-diagnostic {
+  display: flex;
+  min-height: 100svh;
+  align-items: center;
+  padding-top: 128px;
+}
+
+.dispatch-diagnostic-page .dispatch-diagnostic__inner {
+  width: 100%;
+}
+
 @media (max-width: 767px) {
+  .dispatch-diagnostic-page .dispatch-diagnostic {
+    align-items: flex-start;
+    padding-top: 104px;
+    padding-bottom: 72px;
+  }
+
   .dispatch-sector-grid,
   .dispatch-fit-grid {
     grid-template-columns: 1fr;

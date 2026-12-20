@@ -3,15 +3,12 @@ import AnimatedLanding from '@/components/landing/AnimatedLanding';
 import ProblemsSection from '@/components/landing/ProblemsSection';
 import SectorUseCasesSection from '@/components/landing/SectorUseCasesSection';
 import FitSection from '@/components/landing/FitSection';
-import DiagnosticAside from '@/components/landing/DiagnosticAside';
 import ServicesSection from '@/components/landing/ServicesSection';
 import PortfolioSection from '@/components/landing/PortfolioSection';
 import ProcessSection from '@/components/landing/ProcessSection';
 import SocialImpactSection from '@/components/landing/SocialSection';
 import FaqSection from '@/components/landing/FaqSection';
-import ContactForm from '@/components/ContactForm';
 import ConsoleEasterEgg from '@/components/landing/ConsoleEasterEgg';
-import Reveal from '@/components/landing/Reveal';
 import { ServiceJsonLd, FaqPageJsonLd } from '@/components/seo/JsonLd';
 import { homeCopy } from '@/i18n/home-copy';
 
@@ -52,12 +49,6 @@ export default function HomeEn() {
         <FitSection locale="en" />
         <ProcessSection locale="en" />
         <FaqSection locale="en" split />
-        <section id="diagnostico" aria-label="Free assessment" className="dispatch-diagnostic scroll-mt-20">
-          <Reveal className="dispatch-container dispatch-diagnostic__inner">
-            <DiagnosticAside locale="en" />
-            <ContactForm locale="en" variant="diagnostic" location="home_en_form" />
-          </Reveal>
-        </section>
         <SocialImpactSection locale="en" />
       </main>
     </>

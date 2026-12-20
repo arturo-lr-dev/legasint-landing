@@ -11,8 +11,8 @@ export default function DiagnosticAside({ locale = 'es' }: { locale?: Locale }) 
   const url = `https://wa.me/34649355701?text=${encodeURIComponent(message)}`;
 
   return (
-    <aside className="dispatch-diagnostic-aside" aria-labelledby="diagnostic-aside-title">
-      <h2 id="diagnostic-aside-title">{copy.title}</h2>
+    <div className="dispatch-diagnostic-aside" aria-labelledby="diagnostic-aside-title">
+      <h1 id="diagnostic-aside-title">{copy.title}</h1>
       <ul>
         {copy.items.map((item) => (
           <li key={item}>
@@ -27,11 +27,11 @@ export default function DiagnosticAside({ locale = 'es' }: { locale?: Locale }) 
         href={url}
         onClick={(event) => {
           event.preventDefault();
-          trackOutboundContact(url, GA_EVENTS.WHATSAPP_CLICK, 'home_diagnostic_aside');
+          trackOutboundContact(url, GA_EVENTS.WHATSAPP_CLICK, 'diagnostic_page_aside');
         }}
       >
         {copy.directLabel}
       </a>
-    </aside>
+    </div>
   );
 }

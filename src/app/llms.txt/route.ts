@@ -43,6 +43,7 @@ Datos clave / Key facts:
 
 - [Inicio (ES)](${BASE_URL}): Servicios, portfolio, impacto social y preguntas frecuentes
 - [Home (EN)](${BASE_URL}/en): Services, portfolio, social impact and FAQ
+- [Diagnóstico gratuito (ES)](${BASE_URL}/diagnostico) / [Free assessment (EN)](${BASE_URL}/en/diagnostico)
 - [Contacto (ES)](${BASE_URL}/contacto) / [Contact (EN)](${BASE_URL}/contact)
 - [Blog (ES)](${BASE_URL}/blog): Artículos sobre tecnología, IA, software y cumplimiento normativo
 - [Blog (EN)](${BASE_URL}/blog/en): Articles on technology, AI, software and compliance

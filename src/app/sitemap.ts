@@ -47,6 +47,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     },
     {
+      url: `${BASE_URL}/diagnostico`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          es: `${BASE_URL}/diagnostico`,
+          en: `${BASE_URL}/en/diagnostico`,
+          'x-default': `${BASE_URL}/diagnostico`,
+        },
+      },
+    },
+    {
+      url: `${BASE_URL}/en/diagnostico`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: {
+        languages: {
+          en: `${BASE_URL}/en/diagnostico`,
+          es: `${BASE_URL}/diagnostico`,
+          'x-default': `${BASE_URL}/diagnostico`,
+        },
+      },
+    },
+    {
       url: `${BASE_URL}/contacto`,
       lastModified: currentDate,
       changeFrequency: 'monthly',
