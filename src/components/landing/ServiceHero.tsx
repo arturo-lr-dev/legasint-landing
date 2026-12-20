@@ -1,7 +1,7 @@
 'use client';
 
 import { GA_EVENTS, trackEvent } from '@/lib/analytics';
-import { homeCopy, type Locale } from '@/i18n/home-copy';
+import { homeCopy, type Locale, type ServiceId } from '@/i18n/home-copy';
 import ServicesHeroVisual from './ServicesHeroVisual';
 import ErpHeroVisual from './ErpHeroVisual';
 
@@ -15,6 +15,8 @@ type ServiceHeroProps = {
   secondaryHref: string;
   eventLabel: string;
   variant: 'services' | 'erp';
+  serviceId?: ServiceId;
+  serviceHrefBase?: string;
 };
 
 export default function ServiceHero({
@@ -27,6 +29,8 @@ export default function ServiceHero({
   secondaryHref,
   eventLabel,
   variant,
+  serviceId,
+  serviceHrefBase,
 }: ServiceHeroProps) {
   return (
     <section className={`dispatch-hero dispatch-hero--machine dispatch-service-hero dispatch-service-hero--${variant}`} aria-labelledby="service-hero-title">
@@ -49,7 +53,16 @@ export default function ServiceHero({
         </div>
         <p className="dispatch-microcopy">{homeCopy[locale].hero.microcopy}</p>
       </div>
-      {variant === 'erp' ? <ErpHeroVisual locale={locale} /> : <ServicesHeroVisual locale={locale} />}
+      {variant === 'erp' ? (
+        <ErpHeroVisual locale={locale} />
+      ) : (
+        <ServicesHeroVisual
+          key={serviceId ?? 'services'}
+          locale={locale}
+          activeServiceId={serviceId}
+          hrefBase={serviceHrefBase}
+        />
+      )}
     </section>
   );
 }

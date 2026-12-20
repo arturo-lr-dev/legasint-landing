@@ -1,17 +1,17 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-07T13:30:40Z",
+  "generatedAt": "2026-12-20T11:02:40.850Z",
   "title": "Design System: Legasint — La línea de expedición",
   "extensions": {
     "scope": {
       "status": "final",
       "mode": "Persuade",
-      "routes": ["/", "/en", "/servicios", "/services", "/erp-a-medida", "/custom-erp", "/blog", "/blog/en", "/blog/tag/[tag]", "/blog/en/tag/[tag]", "/blog/[slug]", "/blog/en/[slug]"],
+      "routes": ["/", "/en", "/diagnostico", "/en/diagnostico", "/servicios", "/services", "/software-a-medida", "/automatizacion-ia", "/cto-as-a-service", "/erp-a-medida", "/custom-erp", "/blog", "/blog/en", "/blog/tag/[tag]", "/blog/en/tag/[tag]", "/blog/[slug]", "/blog/en/[slug]"],
       "surfaceBrief": ".impeccable/surfaces/src-app-es-page-tsx.md",
       "activation": {
-        "main": "dispatch-home en home; services-page en servicios; erp-page en ERP; blog-index-page en índices/tags; blog-article-page en artículos",
-        "header": "dispatch-header y dispatch-mobile-menu en home, servicios, ERP y todo /blog",
-        "cookie": "dispatch-cookie en home, servicios, ERP y todo /blog; inglés cuando pathname empieza por /en o /blog/en, y también en /services y /custom-erp"
+        "main": "dispatch-home en home y diagnóstico; services-page en servicios; ppc-page en landings de servicio; erp-page en ERP; blog-index-page en índices/tags; blog-article-page en artículos",
+        "header": "dispatch-header y dispatch-mobile-menu en home, diagnóstico, servicios, landings de servicio, ERP y todo /blog",
+        "cookie": "dispatch-cookie en home, diagnóstico, servicios, landings de servicio, ERP y todo /blog; inglés cuando pathname empieza por /en o /blog/en, y también en /services y /custom-erp"
       },
       "sectionOrder": ["hero", "problems", "sectors", "cases", "services", "fit", "process", "faq", "diagnostic", "social"],
       "servicePages": {
@@ -25,6 +25,38 @@
           "mainClass": "dispatch-home services-page",
           "hero": "ServiceHero variant=services con catálogo interactivo de cuatro áreas, sin máquina ni conveyor",
           "order": ["ServiceHero", "service-navigation", "services-detail", "service-proof", "process", "services-faq", "final-cta", "diagnostic-form"]
+        },
+        "ppc": {
+          "routes": [
+            "/software-a-medida",
+            "/automatizacion-ia",
+            "/cto-as-a-service"
+          ],
+          "routeFiles": [
+            "src/app/(es)/software-a-medida/page.tsx",
+            "src/app/(es)/automatizacion-ia/page.tsx",
+            "src/app/(es)/cto-as-a-service/page.tsx"
+          ],
+          "contentComponent": "src/components/ppc/PpcLanding.tsx",
+          "contentSource": "src/i18n/ppc-copy.ts",
+          "visualComponents": [
+            "src/components/landing/ServiceHero.tsx",
+            "src/components/landing/ServicesHeroVisual.tsx"
+          ],
+          "mainClass": "dispatch-home ppc-page",
+          "hero": "ServiceHero variant=services con serviceId para seleccionar el área y serviceHrefBase=/servicios para los enlaces del catálogo",
+          "order": [
+            "ServiceHero",
+            "intro (opcional)",
+            "benefits",
+            "offer (opcional)",
+            "proof",
+            "process",
+            "faq (opcional)",
+            "related (opcional)",
+            "final-cta",
+            "diagnostic-form"
+          ]
         },
         "erp": {
           "routes": ["/erp-a-medida", "/custom-erp"],
@@ -51,7 +83,7 @@
       "outOfScope": "Contacto, QR y demás rutas conservan el sistema anterior basado en brand-*, tokens Tailwind y Montserrat.",
       "implementationNotes": [
         "La home conserva HeroProcessVisual + HeroMachineScene y su animación original de documentos.",
-        "ServiceHero selecciona ServicesHeroVisual o ErpHeroVisual mediante variant; ninguna variante reutiliza la máquina de la home.",
+        "ServiceHero selecciona ServicesHeroVisual o ErpHeroVisual mediante variant; serviceId y serviceHrefBase contextualizan el catálogo en las landings de servicio; ninguna variante reutiliza la máquina de la home.",
         "BlogPostView y MDXContent son server components; filtros, TOC, progreso, share/copy y fallback de imagen permanecen en componentes client específicos.",
         "El CTA usa el degradado normal y hover; el proceso es una banda independiente con la variante profunda; ninguno comparte la superficie 135deg del hero.",
         "Los overrides finales de globals.css prevalecen sobre las declaraciones anteriores de las mismas propiedades."
@@ -84,7 +116,7 @@
       },
       "assets": [
         { "file": "public/textures/bg-dark.svg", "variant": "dark", "usage": "Hero de home", "sidecar": "public/textures/bg-dark.svg.json" },
-        { "file": "public/textures/circuit-dark.svg", "variant": "dark", "usage": "Héroes de servicios y de índices/tags/artículos del blog", "sidecar": "public/textures/circuit-dark.svg.json" },
+        { "file": "public/textures/circuit-dark.svg", "variant": "dark", "usage": "Héroes de servicios, landings de servicio y de índices/tags/artículos del blog", "sidecar": "public/textures/circuit-dark.svg.json" },
         { "file": "public/textures/network-dark.svg", "variant": "dark", "usage": "Hero de ERP", "sidecar": "public/textures/network-dark.svg.json" }
       ]
     },
@@ -209,9 +241,9 @@
     "breakpoints": [
       { "name": "compact", "value": "480px", "purpose": "Ajustes compactos editoriales, acciones apiladas y proceso ERP de cinco pasos a una columna." },
       { "name": "camera-small", "value": "600px", "purpose": "Home: zoom 38 por debajo y 54 entre 600–899px; red ERP: zoom 42 por debajo y 60 desde este ancho." },
-      { "name": "mobile", "value": "767px", "purpose": "Home: escena de 520px; catálogo en flujo con tabs a dos columnas; red ERP de 500px; blog/cards destacadas, prev/next y related a una columna; lectura 17px e imagen 16:10." },
+      { "name": "mobile", "value": "767px", "purpose": "Home: escena de 520px; catálogo en flujo con tabs a dos columnas; landings con introducción, beneficios y prueba a una columna; red ERP de 500px; blog/cards destacadas, prev/next y related a una columna; lectura 17px e imagen 16:10." },
       { "name": "section-stack", "value": "900px", "purpose": "Diagnóstico a una columna; home usa zoom 72 desde este ancho." },
-      { "name": "erp-grid", "value": "1000px", "purpose": "Módulos ERP a dos columnas, proceso ERP a tres y rejilla del blog a dos." },
+      { "name": "erp-grid", "value": "1000px", "purpose": "Módulos ERP y prueba de landings a dos columnas, proceso ERP a tres y rejilla del blog a dos." },
       { "name": "wide-adjustment", "value": "1100px", "purpose": "Copy, acciones y anotaciones se recolocan; TOC de artículo pasa de sidebar sticky a inline." }
     ],
     "rendering": {
@@ -222,7 +254,7 @@
       "webgl": "webgl2 o webgl; fallback cuando no está disponible",
       "gpuTiers": ["off", "lite", "full"],
       "serviceVisuals": {
-        "services": "ServicesHeroVisual: catálogo HTML interactivo de cuatro áreas; sin Canvas, máquina ni conveyor",
+        "services": "ServicesHeroVisual: catálogo HTML interactivo de cuatro áreas; serviceId selecciona el área inicial y hrefBase adapta los enlaces en landings; sin Canvas, máquina ni conveyor",
         "erp": "ErpHeroVisual + ErpNetworkScene: núcleo ERP, seis módulos radiales conectados, despliegue 2.2s, lista accesible y fallback estático"
       }
     },
@@ -295,7 +327,7 @@
     {
       "name": "ServiceHero + ServicesHeroVisual",
       "kind": "custom",
-      "description": "ServiceHero variant=services con catálogo HTML de cuatro áreas, detalle/features/enlace y botones aria-pressed; sin máquina, Canvas ni conveyor.",
+      "description": "ServiceHero variant=services con catálogo HTML de cuatro áreas, detalle/features/enlace y botones aria-pressed; serviceId selecciona el área y serviceHrefBase=/servicios adapta los enlaces en landings; sin máquina, Canvas ni conveyor.",
       "html": "<section class=\"ds-service-hero\"><div class=\"ds-service-hero-copy\"><h1>Servicios tecnológicos adaptados a tu operación</h1><p>Software, integraciones y automatización alrededor de los procesos reales de tu empresa.</p><div class=\"ds-service-hero-actions\"><a href=\"#formulario\">Solicitar diagnóstico</a><a href=\"#servicios-lista\">Explorar servicios</a></div></div><div class=\"ds-catalog\"><div class=\"ds-catalog-tabs\" role=\"group\" aria-label=\"Explorar servicios\"><button aria-pressed=\"true\"><span>01</span>Software a medida</button><button aria-pressed=\"false\"><span>02</span>APIs e integraciones</button><button aria-pressed=\"false\"><span>03</span>Automatización e IA</button><button aria-pressed=\"false\"><span>04</span>CTO externo</button></div><div class=\"ds-catalog-detail\"><h2>Software a medida</h2><p>Herramientas adaptadas a la operación de cada empresa.</p><ul><li>✓ ERP y sistemas internos</li><li>✓ Aplicaciones web</li><li>✓ MVP y prototipos</li></ul><a href=\"#software\">Ver software a medida</a></div></div></section>",
       "css": ".ds-service-hero { display: grid; min-height: min(860px, 100svh); grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 40px; padding: 96px 48px 48px; background: linear-gradient(135deg, #111831 0%, #162044 58%, #241347 100%); color: #F5F7FA; font-family: Barlow, sans-serif; } .ds-service-hero-copy h1 { max-width: 14ch; margin: 0; font: 600 clamp(3.75rem, 5.6vw, 5.4rem)/0.94 Barlow Condensed, sans-serif; letter-spacing: -0.025em; } .ds-service-hero-copy > p { max-width: 50ch; margin-top: 24px; color: #C3CBDD; font-size: 18px; line-height: 1.55; } .ds-service-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; } .ds-service-hero-actions a { display: inline-flex; min-height: 52px; align-items: center; padding: 13px 18px; border: 1px solid #111831; border-radius: 2px; background: linear-gradient(120deg, #2563EB, #7C3AED); color: #FFFFFF; font-weight: 700; text-decoration: none; } .ds-service-hero-actions a + a { border-color: rgb(96 165 250 / 55%); background: #1B2540; } .ds-service-hero-actions a + a:hover { background: #253354; } .ds-catalog { display: grid; grid-template-columns: 195px minmax(0, 1fr); border: 1px solid rgb(96 165 250 / 38%); background: #1B2540; box-shadow: 0 24px 60px -30px rgb(2 6 23 / 85%); } .ds-catalog-tabs { display: flex; flex-direction: column; border-right: 1px solid rgb(96 165 250 / 20%); } .ds-catalog-tabs button { display: flex; min-height: 64px; align-items: center; gap: 10px; padding: 14px; border: 0; border-bottom: 1px solid rgb(96 165 250 / 16%); background: transparent; color: #C3CBDD; font: 600 14px Barlow, sans-serif; text-align: left; } .ds-catalog-tabs button > span { color: #60A5FA; font-size: 11px; font-variant-numeric: tabular-nums; } .ds-catalog-tabs button:hover { background: #253354; color: #F5F7FA; } .ds-catalog-tabs button[aria-pressed='true'] { background: linear-gradient(120deg, #2563EB, #7C3AED); color: #FFFFFF; } .ds-catalog-tabs button[aria-pressed='true'] > span { color: #22D3EE; } .ds-catalog button:focus-visible, .ds-catalog-detail a:focus-visible, .ds-service-hero-actions a:focus-visible { outline: 3px solid #60A5FA; outline-offset: 4px; } .ds-catalog-detail { padding: 28px; animation: ds-catalog-enter 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-catalog-detail h2 { margin: 0; font: 600 38px/1 Barlow Condensed, sans-serif; letter-spacing: -0.02em; } .ds-catalog-detail > p { margin: 14px 0 0; color: #C3CBDD; font-size: 15px; line-height: 1.55; } .ds-catalog-detail ul { margin: 20px 0 0; padding: 0; list-style: none; } .ds-catalog-detail li { padding: 7px 0; color: #F5F7FA; font-size: 13px; } .ds-catalog-detail li::first-letter { color: #60A5FA; } .ds-catalog-detail > a { display: inline-block; margin-top: 22px; color: #60A5FA; font-size: 14px; font-weight: 600; text-underline-offset: 5px; } @keyframes ds-catalog-enter { from { opacity: 0.35; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } } @media (prefers-reduced-motion: reduce) { .ds-catalog-detail { animation: none; } }"
     },
@@ -337,7 +369,7 @@
     {
       "name": "CTA final de servicios",
       "kind": "custom",
-      "description": "Banda azul/morado normal con texto claro y botón de tinta cuyo hover pasa a surface.",
+      "description": "Banda azul/morado normal para servicios y landings, con texto claro y botón de tinta cuyo hover pasa a surface.",
       "html": "<section class=\"ds-final-cta\"><h2>Empecemos por el proceso que más tiempo os cuesta</h2><p>En 30 minutos analizamos tu situación y te llevas recomendaciones concretas.</p><a href=\"#formulario\">Solicitar diagnóstico gratuito</a></section>",
       "css": ".ds-final-cta { padding: 68px 24px; background: linear-gradient(120deg, #2563EB, #7C3AED); color: #FFFFFF; font-family: Barlow, sans-serif; } .ds-final-cta h2 { max-width: 15ch; margin: 0; font: 600 clamp(3rem, 5vw, 4.75rem)/0.94 Barlow Condensed, sans-serif; letter-spacing: -0.025em; } .ds-final-cta p { max-width: 62ch; margin: 18px 0 0; color: #DBEAFE; font-size: 18px; line-height: 1.55; } .ds-final-cta a { display: inline-flex; min-height: 52px; align-items: center; margin-top: 26px; padding: 13px 18px; border: 1px solid #FFFFFF; border-radius: 2px; background: #111831; color: #FFFFFF; font-weight: 700; text-decoration: none; } .ds-final-cta a:hover { background: #1B2540; } .ds-final-cta a:focus-visible { outline: 3px solid #60A5FA; outline-offset: 4px; }"
     },
@@ -379,7 +411,7 @@
   ],
   "narrative": {
     "northStar": "La línea de expedición",
-    "overview": "La home final abre con una línea de expedición inmersiva: Excel, correo, WhatsApp, documentos y datos atraviesan una máquina Legasint y salen convertidos en trabajo ordenado. El hero es una escena oscura a todo viewport construida con React Three Fiber; conveyor, documentos y máquina explican la transformación real del producto. El texto y las acciones ocupan la izquierda, mientras la escena atraviesa el centro y la derecha con controles en el margen inferior.\n\nFuera del hero, la metáfora se vuelve editorial: retículas de albarán, líneas de registro, etiquetas, listas de definición y bloques corporativos. Las nuevas secciones responden qué puede mejorar cada sector, cuándo una herramienta estándar es suficiente y qué recibe la persona en el diagnóstico. La prueba sigue siendo contenido concreto y proyectos reales, sin métricas ni testimonios inventados.\n\nLa adaptación final extiende el mismo sistema a servicios y ERP con dos variantes explícitas de ServiceHero. Servicios presenta un catálogo interactivo de cuatro áreas, sin máquina ni conveyor; ERP muestra un núcleo con seis módulos radiales conectados, también sin conveyor. La home conserva su animación original de documentos. Navegación, detalles, prueba, CTA final, módulos ERP, proceso de cinco pasos, pricing y formularios comparten las retículas editoriales dispatch en español e inglés.\n\nEl blog adopta una variante editorial propia dentro de dispatch: índices y tags combinan hero oscuro con circuit-dark, filtros claros y cards; los artículos usan hero/meta/imagen, lectura en papel, TOC, share, prev/next y related. BlogPostView y MDXContent renderizan en servidor con post.content; las interacciones quedan aisladas en componentes client.",
+    "overview": "La home final abre con una línea de expedición inmersiva: Excel, correo, WhatsApp, documentos y datos atraviesan una máquina Legasint y salen convertidos en trabajo ordenado. El hero es una escena oscura a todo viewport construida con React Three Fiber; conveyor, documentos y máquina explican la transformación real del producto. El texto y las acciones ocupan la izquierda, mientras la escena atraviesa el centro y la derecha con controles en el margen inferior.\n\nFuera del hero, la metáfora se vuelve editorial: retículas de albarán, líneas de registro, etiquetas, listas de definición y bloques corporativos. Las nuevas secciones responden qué puede mejorar cada sector, cuándo una herramienta estándar es suficiente y qué recibe la persona en el diagnóstico. La prueba sigue siendo contenido concreto y proyectos reales, sin métricas ni testimonios inventados.\n\nLa adaptación final extiende el mismo sistema a servicios, ERP y las tres landings de servicio con dos variantes explícitas de ServiceHero. Servicios presenta un catálogo interactivo de cuatro áreas, sin máquina ni conveyor; ERP muestra un núcleo con seis módulos radiales conectados, también sin conveyor. Las landings /software-a-medida, /automatizacion-ia y /cto-as-a-service reutilizan el catálogo con su área seleccionada y enlaces al catálogo principal. La home conserva su animación original de documentos. Navegación, detalles, prueba, CTA final, módulos ERP, proceso, FAQ y formularios comparten las retículas editoriales dispatch.\n\nEl blog adopta una variante editorial propia dentro de dispatch: índices y tags combinan hero oscuro con circuit-dark, filtros claros y cards; los artículos usan hero/meta/imagen, lectura en papel, TOC, share, prev/next y related. BlogPostView y MDXContent renderizan en servidor con post.content; las interacciones quedan aisladas en componentes client.",
     "keyCharacteristics": [
       "Hero oscuro inmersivo con una línea 3D de documentos y máquina.",
       "Secuencia guiada de cuatro estados y ~4,9s, sin loops ambientales.",
@@ -396,11 +428,11 @@
       { "name": "The Purposeful Depth Rule", "body": "La profundidad 3D pertenece al mecanismo del hero y las sombras a la legibilidad o elevación funcional. Las secciones editoriales no adoptan tilt, parallax ni tarjetas flotantes por imitación.", "section": "elevation" }
     ],
     "dos": [
-      "Do limitar dispatch-home, dispatch-header, dispatch-mobile-menu y dispatch-cookie a /, /en, /servicios, /services, /erp-a-medida, /custom-erp y todo /blog.",
+      "Do limitar dispatch-home, dispatch-header, dispatch-mobile-menu y dispatch-cookie a /, /en, /diagnostico, /en/diagnostico, /servicios, /services, /software-a-medida, /automatizacion-ia, /cto-as-a-service, /erp-a-medida, /custom-erp y todo /blog.",
       "Do mantener el hero oscuro, la línea 3D y el orden actual de secciones en ambos idiomas.",
       "Do conservar la variante editorial del blog con circuit-dark solo en héroes, lectura en papel y separación server/client.",
-      "Do usar ServiceHero variant=services con catálogo y variant=erp con red radial, manteniendo la animación original de documentos solo en la home.",
-      "Do conservar los cuatro estados, el avance de ~4,9s, la guía con aria-current=step, DPR 1–1.5, cámara responsive y pausa fuera de viewport.",
+      "Do usar ServiceHero variant=\"services\" con catálogo y variant=\"erp\" con red radial, manteniendo la animación original de documentos solo en la home.",
+      "Do conservar los cuatro estados, el avance de ~4,9s, la guía con aria-current=\"step\", DPR 1–1.5, cámara responsive y pausa fuera de viewport.",
       "Do ofrecer los mismos cuatro estados estáticos en el fallback con movimiento reducido o sin WebGL, sin replay.",
       "Do usar Barlow Condensed para titulares y Barlow para lectura, anotaciones y controles.",
       "Do distinguir la banda de proceso de la superficie del hero y de los CTA.",

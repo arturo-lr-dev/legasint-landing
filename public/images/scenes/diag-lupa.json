@@ -1,0 +1,12 @@
+{
+  "generator": "Replicate · bytedance/seedream-5-pro",
+  "prediction": "5vakjg8681rmr0d2jcn8adgss8",
+  "prompt": "Scene: isometric process flow map made of small glass and graphite blocks connected by thin lines on a dark surface, spanning the whole frame; on the right, a large elegant glass magnifying lens hovers over the map and the area under the lens is sharper and brighter, revealing one block where lines pile up and knot, highlighted in violet light as the bottleneck. Premium isometric 3D render, cinematic tech product visualization. Deep midnight ink-navy background (#111831) fading into deep indigo-violet (#241347) at one corner. Objects made of frosted translucent glass and dark brushed graphite metal, with soft electric blue (#2563EB) and violet (#7C3AED) rim lighting, a few tiny cyan (#22D3EE) accent lights. Faint thin circuit-trace lines etched on a dark reflective floor. Soft volumetric haze, subtle reflections, shallow depth of field. Calm, ordered, minimal, lots of empty dark negative space on the left third of the frame. Absolutely no text, no letters, no numbers, no logos, no people, no screens with interfaces.",
+  "aspect_ratio": "21:9",
+  "generated": "2026-12-20",
+  "variants": {
+    "wide": "diag-lupa-wide.webp",
+    "tall": "diag-lupa-tall.webp (recorte 3:4 centrado en x=0.75)"
+  },
+  "note": "Ilustración abstracta generada con IA para bandas decorativas. No representa proyectos, clientes ni pantallas reales."
+}

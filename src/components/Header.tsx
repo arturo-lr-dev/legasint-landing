@@ -87,7 +87,8 @@ export const Header: React.FC = () => {
     pathname === '/privacy-policy' ||
     !!pathname?.startsWith('/blog/en');
   const isBlogPage = !!pathname?.startsWith('/blog');
-  const isHome = pathname === '/' || pathname === '/en' || pathname === '/diagnostico' || pathname === '/en/diagnostico' || pathname === '/servicios' || pathname === '/services' || pathname === '/erp-a-medida' || pathname === '/custom-erp' || !!pathname?.startsWith('/blog');
+  const isPpcPage = pathname === '/software-a-medida' || pathname === '/automatizacion-ia' || pathname === '/cto-as-a-service';
+  const isHome = pathname === '/' || pathname === '/en' || pathname === '/diagnostico' || pathname === '/en/diagnostico' || pathname === '/servicios' || pathname === '/services' || pathname === '/erp-a-medida' || pathname === '/custom-erp' || isPpcPage || isBlogPage;
 
   const homeHref = isEnglish ? '/en' : '/';
   const servicesHref = isEnglish ? '/services' : '/servicios';
@@ -96,7 +97,7 @@ export const Header: React.FC = () => {
 
   const navLinks = [
     { href: homeHref, label: isEnglish ? 'Home' : 'Inicio', active: pathname === homeHref },
-    { href: servicesHref, label: isEnglish ? 'Services' : 'Servicios', active: pathname === servicesHref },
+    { href: servicesHref, label: isEnglish ? 'Services' : 'Servicios', active: pathname === servicesHref || isPpcPage },
     { href: erpHref, label: isEnglish ? 'Custom ERP' : 'ERP a medida', active: pathname === erpHref },
     { href: blogHref, label: 'Blog', active: isBlogPage },
   ];

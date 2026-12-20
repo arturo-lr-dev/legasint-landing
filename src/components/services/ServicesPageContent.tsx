@@ -5,6 +5,7 @@ import ContactForm from '@/components/ContactForm';
 import FaqSection from '@/components/landing/FaqSection';
 import ProcessSection from '@/components/landing/ProcessSection';
 import ServiceHero from '@/components/landing/ServiceHero';
+import { SceneBand } from '@/components/landing/SceneBand';
 import { GA_EVENTS, trackEvent, trackOutboundContact } from '@/lib/analytics';
 import { homeCopy, type Locale, type ServiceId } from '@/i18n/home-copy';
 
@@ -134,6 +135,8 @@ export default function ServicesPageContent({ locale = 'es' }: { locale?: Locale
           })}
         </div>
       </section>
+
+      <SceneBand id="services-areas" locale={locale} />
 
       <section className="dispatch-section dispatch-service-proof" aria-labelledby="service-proof-title">
         <div className="dispatch-container">

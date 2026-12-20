@@ -1,6 +1,6 @@
 ---
 name: "Legasint — La línea de expedición"
-description: "Sistema visual dispatch de la home, servicios y ERP: hero inmersivo con línea 3D y retículas editoriales de expedición."
+description: "Sistema visual dispatch de la home, servicios, landings de servicio y ERP: hero inmersivo con línea 3D y retículas editoriales de expedición."
 colors:
   paper: "#F5F7FA"
   heading: "#F5F7FA"
@@ -155,7 +155,7 @@ La home final abre con una línea de expedición inmersiva: Excel, correo, Whats
 
 Fuera del hero, la metáfora se vuelve editorial: retículas de albarán, líneas de registro, etiquetas, listas de definición y bloques corporativos. Las nuevas secciones responden qué puede mejorar cada sector, cuándo una herramienta estándar es suficiente y qué recibe la persona en el diagnóstico. La prueba sigue siendo contenido concreto y proyectos reales, sin métricas ni testimonios inventados.
 
-La adaptación final extiende el mismo sistema a servicios y ERP con dos variantes explícitas de `ServiceHero`. Servicios presenta un catálogo interactivo de cuatro áreas, sin máquina ni conveyor; ERP muestra un núcleo con seis módulos radiales conectados, también sin conveyor. La home conserva su animación original de documentos. Navegación, detalles, prueba, CTA final, módulos ERP, proceso de cinco pasos, pricing y formularios comparten las retículas editoriales dispatch en español e inglés.
+La adaptación final extiende el mismo sistema a servicios, ERP y las tres landings de servicio con dos variantes explícitas de `ServiceHero`. Servicios presenta un catálogo interactivo de cuatro áreas, sin máquina ni conveyor; ERP muestra un núcleo con seis módulos radiales conectados, también sin conveyor. Las landings `/software-a-medida`, `/automatizacion-ia` y `/cto-as-a-service` reutilizan el catálogo con su área seleccionada y enlaces al catálogo principal. La home conserva su animación original de documentos. Navegación, detalles, prueba, CTA final, módulos ERP, proceso, FAQ y formularios comparten las retículas editoriales dispatch.
 
 El blog adopta una variante editorial propia dentro de dispatch: índices y tags combinan hero oscuro con `circuit-dark`, filtros claros y cards; los artículos usan hero/meta/imagen, lectura en papel, TOC, share, prev/next y related. `BlogPostView` y `MDXContent` renderizan en servidor con `post.content`; las interacciones quedan aisladas en componentes client.
 
@@ -165,14 +165,15 @@ El blog adopta una variante editorial propia dentro de dispatch: índices y tags
 |---|---|---|
 | Home | `/` y `/en`; `main.dispatch-home` | Línea de expedición y animación original de documentos |
 | Servicios | `/servicios` y `/services`; `main.dispatch-home.services-page` | `ServiceHero variant="services"` con `ServicesHeroVisual`, navegación, detalle, prueba, proceso, FAQ, CTA final y formulario |
+| Landings de servicio | `/software-a-medida`, `/automatizacion-ia` y `/cto-as-a-service`; `main.dispatch-home.ppc-page` | Hero con catálogo contextual, beneficios, oferta, proyectos, proceso, FAQ, enlaces, CTA final y diagnóstico |
 | ERP | `/erp-a-medida` y `/custom-erp`; `main.dispatch-home.erp-page` | `ServiceHero variant="erp"` con `ErpHeroVisual` + `ErpNetworkScene`, módulos, proceso de cinco pasos, pricing, FAQ y formulario |
 | Blog editorial | `/blog`, `/blog/en`, índices de tags y artículos; `main.dispatch-home.blog-index-page` / `blog-article-page` | Hero oscuro con `circuit-dark`, filtros/cards editoriales y lectura en papel con TOC e interacciones |
-| Chrome dispatch | `dispatch-header`, `dispatch-mobile-menu`, `dispatch-cookie`, activados en home, servicios, ERP y todo `/blog` | Variantes corporativas compartidas |
+| Chrome dispatch | `dispatch-header`, `dispatch-mobile-menu`, `dispatch-cookie`, activados en home, servicios, landings de servicio, ERP y todo `/blog` | Variantes corporativas compartidas |
 | Resto del sitio | Contacto, QR y demás rutas | Se conserva el sistema anterior basado en `brand-*`, tokens Tailwind y Montserrat |
 
 `RootShell` carga Montserrat como base global y expone Barlow y Barlow Condensed como variables; solo el contexto `dispatch-*` adopta estas dos últimas. No se debe mover `dispatch-home` al layout ni reemplazar globalmente los tokens `brand-*`.
 
-**Fuente de verdad y cascada.** Los bloques `dispatch-*` de `src/app/globals.css` contienen primero la base editorial y después los overrides finales. Desde `.dispatch-hero--machine` prevalecen el hero oscuro, la escena y el header oscuro; los bloques finales `services-page` / `erp-page`, `dispatch-service-*`, `dispatch-catalog`, `dispatch-erp-*`, `dispatch-blog-*` y `dispatch-article-*` definen servicios, ERP y blog.
+**Fuente de verdad y cascada.** Los bloques `dispatch-*` de `src/app/globals.css` contienen primero la base editorial y después los overrides finales. Desde `.dispatch-hero--machine` prevalecen el hero oscuro, la escena y el header oscuro; los bloques finales `services-page` / `ppc-page` / `erp-page`, `dispatch-service-*`, `dispatch-ppc-*`, `dispatch-catalog`, `dispatch-erp-*`, `dispatch-blog-*` y `dispatch-article-*` definen servicios, landings de servicio, ERP y blog.
 
 **Key Characteristics:**
 - Hero oscuro inmersivo con una línea 3D de documentos y máquina.
@@ -279,7 +280,8 @@ La condensada da escala de titular industrial y editorial; Barlow normal mantien
 
 ### Retículas de servicios y ERP
 
-- **ServiceHero compartido.** Las cuatro páginas conservan H1, descripción, dos acciones, microcopy y altura `min(860px, 100svh)`. La prop `variant` añade una clase `dispatch-service-hero--services` o `--erp` y selecciona el visual; no reutiliza la máquina de la home.
+- **ServiceHero compartido.** Las páginas de servicios y ERP conservan H1, descripción, dos acciones, microcopy y altura `min(860px, 100svh)`. La prop `variant` añade una clase `dispatch-service-hero--services` o `--erp` y selecciona el visual; no reutiliza la máquina de la home. En las landings de servicio, `serviceId` selecciona el área correspondiente del catálogo y `serviceHrefBase="/servicios"` hace que sus enlaces apunten a las anclas del catálogo principal.
+- **Landings de servicio.** `PpcLanding` organiza el contenido existente en introducción a dos columnas, beneficios y oferta como registros editoriales de dos columnas, proyectos reales sobre tinta, proceso compartido, FAQ dividida, enlaces relacionados, CTA final y formulario de diagnóstico con contacto directo. Conserva `ppc_landing_view`, los eventos de contacto y el envío de leads únicamente tras el éxito del formulario.
 - **Catálogo de servicios.** En desktop ocupa `min(610px, 44vw)` arriba a la derecha, con tabs de 195px y detalle sobre `surface`. En móvil pasa a flujo, margen 26/−18px, tabs en dos columnas y detalle apilado.
 - **Red radial ERP.** El Canvas ocupa el área central/derecha y la lista accesible de seis módulos forma tres columnas abajo a la derecha. En móvil la red tiene 500px de alto, viewport con 145px reservados y lista a 14px de los bordes.
 - **Navegación de servicios.** Barra de `surface` con cuatro anclas —software, integraciones, automatización/IA y CTO—, padding 24px y enlaces de 42px/13px con borde azul claro y hover `surface-hover`.
@@ -336,7 +338,7 @@ Las tres texturas de `public/textures/` derivan de los recursos preexistentes `p
 | Superficie | Textura |
 |---|---|
 | Hero de home | `bg-dark.svg` |
-| Héroes de servicios y de índices/tags/artículos del blog | `circuit-dark.svg` |
+| Héroes de servicios, landings de servicio y de índices/tags/artículos del blog | `circuit-dark.svg` |
 | Hero de ERP | `network-dark.svg` |
 
 En el hero, un pseudo-elemento independiente cubre la superficie con `mix-blend-mode: screen`, opacidad 0.18 en desktop y 0.13 en móvil, posición central y desplazamiento a 58% en móvil. Es decorativo, no captura puntero y no participa en la animación 3D. El override final establece `background-image: none` en `.dispatch-sectors`, `.dispatch-services-detail`, `.dispatch-pricing` y `.dispatch-erp-problem`: las secciones editoriales claras no llevan textura.
@@ -344,6 +346,17 @@ En el hero, un pseudo-elemento independiente cubre la superficie con `mix-blend-
 Los héroes de índices, tags y artículos del blog componen `circuit-dark` bajo un degradado de tinta y violeta, sin extender la textura a filtros, cards ni lectura en papel.
 
 **The Purposeful Depth Rule.** La profundidad 3D pertenece al mecanismo del hero y las sombras a la legibilidad o elevación funcional. Las secciones editoriales no adoptan tilt, parallax ni tarjetas flotantes por imitación.
+
+### Escenas ilustradas y efectos de scroll (dic-2026)
+
+Por decisión del usuario (20-dic-2026) se amplía la regla anterior: además del hero, las páginas principales incorporan **escenas ilustradas** con movimiento ligado al scroll. Las secciones editoriales en sí siguen sin tilt ni tarjetas flotantes; el movimiento vive solo en estas piezas.
+
+- **Imágenes:** `public/images/scenes/{id}-wide.webp` y `{id}-tall.webp` (`<picture>` bajo 767px), generadas con IA (Replicate, `bytedance/seedream-5-pro`) en 21:9 a 3056×1312 (variante `wide`, desktop y narrativa) más un recorte 3:4 (`tall`, móvil) con la paleta corporativa: fondo tinta/índigo, cristal esmerilado y grafito, luz azul/morada y cian puntual. Cada imagen tiene sidecar `{id}.json` con modelo y prompt. Son ilustraciones abstractas: sin texto, personas, logos ni pantallas, para no pasar por prueba de proyectos reales. Registro en `src/data/scenes.ts` (dimensiones, `focus` para el recorte móvil y copy es/en).
+- **`SceneBand`** (`src/components/landing/SceneBand.tsx`): banda a sangre `clamp(400px, 66vh, 660px)` (440px en móvil) con **parallax por capas** (imagen ±9%, texto a otra velocidad) y **tipografía reactiva** (la frase se rellena de `heading` al cruzar el viewport mediante `--fill`). Scrim de tinta a la izquierda/abajo para la lectura.
+- **`SceneStory`** (`src/components/landing/SceneStory.tsx`): **narrativa fijada con scrubbing** en la home. La sección mide 340svh; su interior es `sticky` a 100svh, la imagen se recorre de izquierda (caos) a derecha (orden) con `object-position` y escala 1.12→1, y tres pasos (01 Trabajo disperso, 02 Fuentes conectadas, 03 Sistema en marcha) se relevan con barra de progreso azul/morada.
+- **`SceneBackdrop`**: fondo decorativo con parallax suave (±5%) bajo un scrim del 70–92% en `/diagnostico`.
+- **Ubicación:** home tras Problemas (`SceneStory`, home-orden) y antes de Proceso (home-sprints); servicios antes de la prueba (services-areas); landings de servicio tras beneficios (sam-encaje, ia-prisma, cto-mapa); ERP antes de módulos (erp-empresa); diagnóstico de fondo (diag-lupa). EN reutiliza las mismas imágenes con su copy.
+- **Rendimiento y accesibilidad:** solo `transform`/`opacity`/`object-position` vía framer-motion (`useScroll`), nunca `background-attachment: fixed`; `loading="lazy"`. Con `prefers-reduced-motion` o antes de hidratar todo queda estático: la banda sin movimiento ni relleno y la narrativa como banda normal con los tres pasos en columnas.
 
 ## Shapes
 
@@ -411,7 +424,7 @@ Si WebGL no está disponible, falla o `prefers-reduced-motion` está activo, `ge
 
 El Canvas ERP se carga dinámicamente sin SSR y es `aria-hidden`. La lista visible de seis módulos, numerada y traducida, permanece disponible con o sin escena. Mientras carga, o si `getGpuTier()` devuelve `off` por movimiento reducido o ausencia de WebGL, se muestra un núcleo ERP estático junto a esa lista; no se pierden módulos ni relaciones semánticas.
 
-`ServicesPageContent` usa `main.dispatch-home.services-page` y estructura navegación por anclas, artículos de detalle, prueba real, proceso, FAQ, CTA final y formulario. `ErpPageContent` usa `main.dispatch-home.erp-page` y organiza problema, seis módulos, proceso de cinco pasos, tres niveles de pricing, FAQ y formulario. Los formularios conservan etiquetas, validación y conversiones existentes; en servicios el aside añade contacto directo por WhatsApp y email.
+`ServicesPageContent` usa `main.dispatch-home.services-page` y estructura navegación por anclas, artículos de detalle, prueba real, proceso, FAQ, CTA final y formulario. `PpcLanding` usa `main.dispatch-home.ppc-page` y adapta esa misma gramática a los contenidos específicos de las tres landings de servicio. `ErpPageContent` usa `main.dispatch-home.erp-page` y organiza problema, seis módulos, proceso de cinco pasos, tres niveles de pricing, FAQ y formulario. Los formularios conservan etiquetas, validación y conversiones existentes; en servicios y landings el aside añade contacto directo por WhatsApp y email.
 
 ### Componentes del blog
 
@@ -469,7 +482,7 @@ El formulario reutiliza `ContactForm` en variante `diagnostic`: superficie de pa
 
 - `src/i18n/home-copy.ts` contiene el contenido principal ES/EN y las nuevas colecciones `sectors`, `fit` y `diagnostic`. `HeroProcessVisual` mantiene `processCopy` bilingüe para selector, cuatro fases, texto de estado, fuentes, resultados y replay.
 - Los layouts establecen `html lang="es"` y `html lang="en"`, metadatos, canonical y alternates. Los enlaces de idioma conservan la home, diagnóstico, servicios o ERP equivalente: `/diagnostico` ↔ `/en/diagnostico`, `/servicios` ↔ `/services` y `/erp-a-medida` ↔ `/custom-erp`. En blog se preservan índice, tag o slug alternativo disponible entre `/blog` y `/blog/en`.
-- `CookieConsent` detecta inglés cuando `pathname` empieza por `/en` o `/blog/en`, y también en `/services` y `/custom-erp`; usa español en el resto. La variante `dispatch-cookie` se activa en las ocho rutas de home/diagnóstico/servicios/ERP y en todo `/blog`.
+- `CookieConsent` detecta inglés cuando `pathname` empieza por `/en` o `/blog/en`, y también en `/services` y `/custom-erp`; usa español en el resto. La variante `dispatch-cookie` se activa en home, diagnóstico, servicios, las tres landings de servicio, ERP y todo `/blog`.
 - El diagnóstico tiene página propia en `/diagnostico` y `/en/diagnostico`; los CTA principales navegan a esa ruta. Las anclas de la home incluyen `#casos`, `#sectores` y `#faq` en ambos idiomas. Servicios enlaza a `/servicios` o `/services` con los ids `software`, `apis`, `ia` y `consultoria`; ERP usa `#presupuesto` y `#quote`.
 - La oferta se mantiene como “Diagnóstico gratuito de 30 minutos” / “Free 30-minute assessment”. El aside explica entregables concretos sin prometer resultados comerciales no verificados.
 - La prueba visual sigue siendo procesos descritos y proyectos reales. No se añaden cifras de impacto, testimonios, clientes, precios o plazos no verificados.
@@ -508,6 +521,7 @@ En QA se bloquea analítica y se simula Web3Forms; la conversión se comprueba e
 | Carga, viewport, lista accesible y fallback ERP | `src/components/landing/ErpHeroVisual.tsx` |
 | Núcleo, seis nodos radiales, despliegue y cámara ERP | `src/components/landing/ErpNetworkScene.tsx` |
 | Composición completa de servicios | `src/components/services/ServicesPageContent.tsx`; rutas `src/app/(es)/servicios/page.tsx`, `src/app/(en)/services/page.tsx` |
+| Composición de landings de servicio | `src/components/ppc/PpcLanding.tsx`; contenido `src/i18n/ppc-copy.ts`; rutas `src/app/(es)/software-a-medida/page.tsx`, `automatizacion-ia/page.tsx` y `cto-as-a-service/page.tsx` |
 | Composición completa de ERP | `src/components/erp/ErpPageContent.tsx`; rutas `src/app/(es)/erp-a-medida/page.tsx`, `src/app/(en)/custom-erp/page.tsx` |
 | Índices y tags del blog | `src/components/blog/BlogList.tsx`, `BlogCard.tsx`; rutas `src/app/(es)/blog/page.tsx`, `(en)/blog/en/page.tsx` y `blog/**/tag/[tag]/page.tsx` |
 | Imágenes y fallback editorial | `src/components/blog/BlogImage.tsx` → `/og-image.png` en `onError` |
@@ -541,7 +555,7 @@ En QA se bloquea analítica y se simula Web3Forms; la conversión se comprueba e
 ## Do's and Don'ts
 
 ### Do:
-- **Do** limitar `dispatch-home`, `dispatch-header`, `dispatch-mobile-menu` y `dispatch-cookie` a `/`, `/en`, `/diagnostico`, `/en/diagnostico`, `/servicios`, `/services`, `/erp-a-medida`, `/custom-erp` y todo `/blog`.
+- **Do** limitar `dispatch-home`, `dispatch-header`, `dispatch-mobile-menu` y `dispatch-cookie` a `/`, `/en`, `/diagnostico`, `/en/diagnostico`, `/servicios`, `/services`, `/software-a-medida`, `/automatizacion-ia`, `/cto-as-a-service`, `/erp-a-medida`, `/custom-erp` y todo `/blog`.
 - **Do** mantener el hero oscuro, la línea 3D y el orden actual de secciones en ambos idiomas.
 - **Do** conservar la variante editorial del blog con `circuit-dark` solo en héroes, lectura en papel y separación server/client.
 - **Do** usar `ServiceHero variant="services"` con catálogo y `variant="erp"` con red radial, manteniendo la animación original de documentos solo en la home.

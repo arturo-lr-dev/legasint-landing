@@ -5,6 +5,7 @@ import FaqSection from '@/components/landing/FaqSection';
 import ServiceHero from '@/components/landing/ServiceHero';
 import Link from 'next/link';
 import type { Locale } from '@/i18n/home-copy';
+import { SceneBand } from '@/components/landing/SceneBand';
 
 const content = {
   es: {
@@ -209,6 +210,8 @@ export default function ErpPageContent({ locale = 'es' }: { locale?: Locale }) {
           </section>
         </>
       )}
+
+      <SceneBand id="erp-empresa" locale={locale} />
 
       <section className="dispatch-section dispatch-sectors" aria-labelledby="erp-modules-title">
         <div className="dispatch-container">

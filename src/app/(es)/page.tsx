@@ -9,6 +9,8 @@ import ProcessSection from '@/components/landing/ProcessSection';
 import SocialImpactSection from '@/components/landing/SocialSection';
 import FaqSection from '@/components/landing/FaqSection';
 import ConsoleEasterEgg from '@/components/landing/ConsoleEasterEgg';
+import { SceneBand } from '@/components/landing/SceneBand';
+import SceneStory from '@/components/landing/SceneStory';
 import { ServiceJsonLd, FaqPageJsonLd } from '@/components/seo/JsonLd';
 import { homeCopy } from '@/i18n/home-copy';
 
@@ -43,10 +45,12 @@ export default function Home() {
       <main id="main-content" className="dispatch-home">
         <AnimatedLanding locale="es" />
         <ProblemsSection locale="es" />
+        <SceneStory id="home-orden" locale="es" />
         <SectorUseCasesSection locale="es" />
         <PortfolioSection locale="es" />
         <ServicesSection locale="es" />
         <FitSection locale="es" />
+        <SceneBand id="home-sprints" locale="es" />
         <ProcessSection locale="es" />
         <FaqSection locale="es" split />
         <SocialImpactSection locale="es" />

@@ -1,11 +1,18 @@
 'use client';
 
 import { useState } from 'react';
-import { homeCopy, type Locale } from '@/i18n/home-copy';
+import { homeCopy, type Locale, type ServiceId } from '@/i18n/home-copy';
 
-export default function ServicesHeroVisual({ locale }: { locale: Locale }) {
-  const [activeIndex, setActiveIndex] = useState(0);
+type ServicesHeroVisualProps = {
+  locale: Locale;
+  activeServiceId?: ServiceId;
+  hrefBase?: string;
+};
+
+export default function ServicesHeroVisual({ locale, activeServiceId, hrefBase = '' }: ServicesHeroVisualProps) {
   const services = homeCopy[locale].services.items;
+  const initialIndex = Math.max(0, services.findIndex((service) => service.id === activeServiceId));
+  const [activeIndex, setActiveIndex] = useState(initialIndex);
   const current = services[activeIndex];
 
   return (
@@ -36,7 +43,7 @@ export default function ServicesHeroVisual({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
-        <a href={`#${current.id}`}>{current.cta}</a>
+        <a href={`${hrefBase}#${current.id}`}>{current.cta}</a>
       </div>
     </div>
   );

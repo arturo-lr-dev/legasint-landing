@@ -1,0 +1,12 @@
+{
+  "generator": "Replicate · bytedance/seedream-5-pro",
+  "prediction": "h08rdprfgdrmy0d2jcjszkpkz8",
+  "prompt": "Scene: from the left, a loose stream of white paper documents and envelopes flows into a large faceted translucent glass crystal core in the center-right that glows softly from inside with violet and blue light; on the far right, the documents exit perfectly sorted into three neat parallel lanes of glass tiles, one lit blue, one violet, one cyan. Premium isometric 3D render, cinematic tech product visualization. Deep midnight ink-navy background (#111831) fading into deep indigo-violet (#241347) at one corner. Objects made of frosted translucent glass and dark brushed graphite metal, with soft electric blue (#2563EB) and violet (#7C3AED) rim lighting, a few tiny cyan (#22D3EE) accent lights. Faint thin circuit-trace lines etched on a dark reflective floor. Soft volumetric haze, subtle reflections, shallow depth of field. Calm, ordered, minimal, lots of empty dark negative space on the left third of the frame. Absolutely no text, no letters, no numbers, no logos, no people, no screens with interfaces.",
+  "aspect_ratio": "21:9",
+  "generated": "2026-12-20",
+  "variants": {
+    "wide": "ia-prisma-wide.webp",
+    "tall": "ia-prisma-tall.webp (recorte 3:4 centrado en x=0.6)"
+  },
+  "note": "Ilustración abstracta generada con IA para bandas decorativas. No representa proyectos, clientes ni pantallas reales."
+}

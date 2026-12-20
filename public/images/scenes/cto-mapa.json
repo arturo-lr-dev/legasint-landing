@@ -1,0 +1,12 @@
+{
+  "generator": "Replicate · bytedance/seedream-5-pro",
+  "prediction": "xta9eaxa3nrmw0d2jckb2wd9bm",
+  "prompt": "Scene: isometric view of a large dark table holding a miniature architectural model of a technology landscape: small graphite server towers, glass building blocks and modular platforms arranged in districts, connected by glowing route lines on the table surface; in the right foreground, an elegant large glass and brushed-metal compass instrument rests on the table, its needle lit in blue. Strategic, calm, overview. Premium isometric 3D render, cinematic tech product visualization. Deep midnight ink-navy background (#111831) fading into deep indigo-violet (#241347) at one corner. Objects made of frosted translucent glass and dark brushed graphite metal, with soft electric blue (#2563EB) and violet (#7C3AED) rim lighting, a few tiny cyan (#22D3EE) accent lights. Faint thin circuit-trace lines etched on a dark reflective floor. Soft volumetric haze, subtle reflections, shallow depth of field. Calm, ordered, minimal, lots of empty dark negative space on the left third of the frame. Absolutely no text, no letters, no numbers, no logos, no people, no screens with interfaces.",
+  "aspect_ratio": "21:9",
+  "generated": "2026-12-20",
+  "variants": {
+    "wide": "cto-mapa-wide.webp",
+    "tall": "cto-mapa-tall.webp (recorte 3:4 centrado en x=0.7)"
+  },
+  "note": "Ilustración abstracta generada con IA para bandas decorativas. No representa proyectos, clientes ni pantallas reales."
+}

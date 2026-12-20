@@ -1,0 +1,12 @@
+{
+  "generator": "Replicate · bytedance/seedream-5-pro",
+  "prediction": "yrbrv9hjddrmr0d2jckrpkw9yw",
+  "prompt": "Wide panoramic scene that reads left to right as a story across the full width of the frame. Left third: dozens of loose white paper sheets, spreadsheet printouts and envelopes swirling chaotically in the air. Middle: the papers get caught by a single glowing blue-to-violet light line that runs horizontally across the frame and they start to straighten and align. Right third: they land as a neat, perfectly aligned row of frosted glass document tiles standing on a dark graphite tray with a soft violet glow. Premium isometric 3D render, cinematic tech product visualization. Deep midnight ink-navy background fading into deep indigo-violet at one corner. Objects made of frosted translucent glass and dark brushed graphite metal, with soft electric blue and violet rim lighting, a few tiny cyan accent lights. Faint thin circuit-trace lines etched on a dark reflective floor. Soft volumetric haze, subtle reflections, shallow depth of field. Calm, ordered, minimal. Absolutely no text, no letters, no numbers, no logos, no people, no screens with interfaces.",
+  "aspect_ratio": "21:9",
+  "generated": "2026-12-20",
+  "variants": {
+    "wide": "home-orden-wide.webp",
+    "tall": "home-orden-tall.webp (recorte 3:4 centrado en x=0.68)"
+  },
+  "note": "Ilustración abstracta generada con IA para bandas decorativas. No representa proyectos, clientes ni pantallas reales."
+}

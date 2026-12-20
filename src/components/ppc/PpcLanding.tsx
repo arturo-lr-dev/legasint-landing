@@ -1,24 +1,33 @@
 'use client';
 
-import { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, type CSSProperties } from 'react';
 import Link from 'next/link';
-import { fadeInUp, staggerContainer } from '@/lib/animations';
 import ContactForm from '@/components/ContactForm';
-import HeroBackground from '@/components/landing/three/HeroBackground';
-import { homeCopy } from '@/i18n/home-copy';
+import FaqSection from '@/components/landing/FaqSection';
+import ProcessSection from '@/components/landing/ProcessSection';
+import Reveal from '@/components/landing/Reveal';
+import ServiceHero from '@/components/landing/ServiceHero';
+import { SceneBand } from '@/components/landing/SceneBand';
+import type { SceneId } from '@/data/scenes';
+import { StaggerGroup, StaggerItem } from '@/components/landing/motion';
+import { homeCopy, type ServiceId } from '@/i18n/home-copy';
 import { trackEvent, trackOutboundContact, GA_EVENTS } from '@/lib/analytics';
 import type { PpcLandingCopy } from '@/i18n/ppc-copy';
 
-const process = [
-  { step: '01', title: 'Descubrimiento', description: 'Entendemos tu negocio en una primera sesión gratuita.' },
-  { step: '02', title: 'Propuesta', description: 'Alcance, tecnologías, plazos y precio cerrado. Sin sorpresas.' },
-  { step: '03', title: 'Desarrollo', description: 'Sprints con entregas funcionales cada pocas semanas.' },
-  { step: '04', title: 'Lanzamiento y soporte', description: 'Despliegue, documentación y evolutivo continuo.' },
-];
+const serviceIds: Record<PpcLandingCopy['key'], ServiceId> = {
+  'software-a-medida': 'software',
+  'automatizacion-ia': 'ia',
+  'cto-as-a-service': 'consultoria',
+};
 
 const WHATSAPP_URL =
   'https://wa.me/34649355701?text=Hola%20Arturo%2C%20vi%20vuestra%20web%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20proyecto.%20%C2%BFCu%C3%A1ndo%20tienes%20un%20hueco%3F';
+
+const sceneIds: Record<PpcLandingCopy['key'], SceneId> = {
+  'software-a-medida': 'sam-encaje',
+  'automatizacion-ia': 'ia-prisma',
+  'cto-as-a-service': 'cto-mapa',
+};
 
 export default function PpcLanding({ copy }: { copy: PpcLandingCopy }) {
   useEffect(() => {
@@ -28,218 +37,186 @@ export default function PpcLanding({ copy }: { copy: PpcLandingCopy }) {
     });
   }, [copy.key]);
 
+  const contactLabel = `ppc_${copy.key}`;
+
   return (
-    <main
-      className="min-h-screen w-full pt-28 pb-16 px-4"
-      style={{
-        background:
-          'conic-gradient(from 90deg at calc(50% - 95px) calc(50% + 30px), #1e3a8a, #581c87)',
-        backgroundImage: `url("/bg.svg"), conic-gradient(from 90deg at calc(50% - 95px) calc(50% + 30px), #1e3a8a, #581c87)`,
-        backgroundBlendMode: 'overlay',
-        backgroundSize: 'auto',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-        backgroundAttachment: 'fixed',
-      }}
-    >
-      <HeroBackground />
-      <motion.div
-        variants={staggerContainer}
-        initial="initial"
-        animate="animate"
-        className="max-w-4xl mx-auto relative z-10"
-      >
-        {/* Hero — message match con el anuncio */}
-        <motion.header variants={fadeInUp} className="text-center mb-10">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            {copy.h1}
-          </h1>
-          <p className="text-lg md:text-xl text-blue-200 max-w-2xl mx-auto mb-8">
-            {copy.tagline}
-          </p>
-          <a
-            href="#formulario"
-            onClick={() =>
-              trackEvent(GA_EVENTS.CONTACT_CLICK, {
-                event_label: `ppc_${copy.key}_hero`,
-              })
-            }
-            className="inline-block px-8 py-3.5 text-lg font-bold text-white rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 shadow-lg shadow-violet-900/30 transition-all hover:scale-105"
-          >
-            {copy.ctaPrimary}
-          </a>
-        </motion.header>
+    <main id="main-content" className={`dispatch-home ppc-page ppc-page--${copy.key}`}>
+      <ServiceHero
+        locale="es"
+        title={copy.h1}
+        description={copy.tagline}
+        primaryCta={copy.ctaPrimary}
+        secondaryCta="Ver proyectos reales"
+        primaryHref="#formulario"
+        secondaryHref="#proyectos"
+        eventLabel={`${contactLabel}_hero`}
+        variant="services"
+        serviceId={serviceIds[copy.key]}
+        serviceHrefBase="/servicios"
+      />
 
-        {/* Prueba social */}
-        <motion.section variants={fadeInUp} className="mb-16 text-center">
-          <p className="text-sm uppercase tracking-widest text-blue-300/70 mb-4">
-            {copy.proofTitle}
-          </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            {homeCopy.es.portfolio.projects.map((project) => (
-              <span
-                key={project.title}
-                className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-blue-100 text-sm"
-              >
-                {project.title}
-              </span>
-            ))}
+      {copy.intro && (
+        <section className="dispatch-section dispatch-ppc-intro" aria-labelledby="ppc-intro-title">
+          <div className="dispatch-container">
+            <Reveal>
+              <h2 id="ppc-intro-title" className="dispatch-display">{copy.intro.title}</h2>
+            </Reveal>
+            <Reveal className="dispatch-ppc-intro__copy">
+              {copy.intro.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </Reveal>
           </div>
-        </motion.section>
+        </section>
+      )}
 
-        {/* Qué es y cuándo compensa (opcional) */}
-        {copy.intro && (
-          <motion.section variants={fadeInUp} className="mb-16">
-            <h2 className="text-3xl font-bold text-white mb-6 text-center">{copy.intro.title}</h2>
-            <div className="max-w-3xl mx-auto space-y-4">
-              {copy.intro.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="text-lg text-blue-100 leading-relaxed">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </motion.section>
-        )}
-
-        {/* Beneficios */}
-        <motion.section variants={fadeInUp} className="mb-16">
-          <h2 className="text-3xl font-bold text-white mb-8 text-center">
-            {copy.benefitsTitle}
-          </h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            {copy.benefits.map((benefit) => (
-              <div
-                key={benefit.title}
-                className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20 hover:bg-white/15 transition-all duration-300"
-              >
-                <h3 className="text-xl font-bold text-white mb-3">{benefit.title}</h3>
-                <p className="text-blue-200 leading-relaxed">{benefit.description}</p>
-              </div>
+      <section className="dispatch-section dispatch-ppc-benefits" aria-labelledby="ppc-benefits-title">
+        <div className="dispatch-container dispatch-ppc-benefits__layout">
+          <Reveal className="dispatch-section-heading dispatch-ppc-benefits__heading">
+            <h2 id="ppc-benefits-title" className="dispatch-display">{copy.benefitsTitle}</h2>
+          </Reveal>
+          {/* Tarjetas apiladas: cada una se fija (sticky) y la siguiente se superpone al bajar */}
+          <ol className="dispatch-ppc-stack">
+            {copy.benefits.map((benefit, index) => (
+              <li key={benefit.title} style={{ '--i': index } as CSSProperties}>
+                <article>
+                  <span className="dispatch-ppc-stack__number">{String(index + 1).padStart(2, '0')}</span>
+                  <h3>{benefit.title}</h3>
+                  <p>{benefit.description}</p>
+                </article>
+              </li>
             ))}
-          </div>
-        </motion.section>
+          </ol>
+        </div>
+      </section>
 
-        {/* Qué hacemos (opcional) */}
-        {copy.offer && (
-          <motion.section variants={fadeInUp} className="mb-16">
-            <h2 className="text-3xl font-bold text-white mb-8 text-center">{copy.offer.title}</h2>
-            <div className="grid md:grid-cols-2 gap-6">
+      <SceneBand id={sceneIds[copy.key]} locale="es" />
+
+      {copy.offer && (
+        <section className="dispatch-section dispatch-ppc-offer" aria-labelledby="ppc-offer-title">
+          <div className="dispatch-container">
+            <Reveal className="dispatch-section-heading">
+              <h2 id="ppc-offer-title" className="dispatch-display">{copy.offer.title}</h2>
+            </Reveal>
+            <StaggerGroup as="div" className="dispatch-ppc-grid">
               {copy.offer.items.map((item) => (
-                <div
-                  key={item.title}
-                  className="bg-white/5 backdrop-blur-lg rounded-2xl p-8 border border-white/10 hover:bg-white/10 transition-colors"
-                >
-                  <h3 className="text-xl font-bold text-white mb-3">{item.title}</h3>
-                  <p className="text-blue-200 leading-relaxed">{item.description}</p>
-                </div>
+                <StaggerItem as="article" key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </StaggerItem>
               ))}
-            </div>
-          </motion.section>
-        )}
-
-        {/* Proceso */}
-        <motion.section variants={fadeInUp} className="mb-16">
-          <h2 className="text-3xl font-bold text-white mb-8 text-center">
-            Cómo trabajamos
-          </h2>
-          <div className="grid md:grid-cols-4 gap-4">
-            {process.map((item) => (
-              <div
-                key={item.step}
-                className="bg-white/5 backdrop-blur-lg rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-colors"
-              >
-                <span className="font-mono text-sm text-violet-400 font-bold">{item.step}</span>
-                <h3 className="text-lg font-bold text-white mt-2 mb-2">{item.title}</h3>
-                <p className="text-blue-200 text-sm leading-relaxed">{item.description}</p>
-              </div>
-            ))}
+            </StaggerGroup>
           </div>
-        </motion.section>
+        </section>
+      )}
 
-        {/* Preguntas frecuentes (opcional) */}
-        {copy.faq && (
-          <motion.section variants={fadeInUp} className="mb-16">
-            <h2 className="text-3xl font-bold text-white mb-8 text-center">{copy.faq.title}</h2>
-            <div className="max-w-3xl mx-auto space-y-4">
-              {copy.faq.items.map((item) => (
-                <div
-                  key={item.question}
-                  className="bg-white/5 backdrop-blur-lg rounded-2xl p-6 border border-white/10"
-                >
-                  <h3 className="text-lg font-bold text-white mb-2">{item.question}</h3>
-                  <p className="text-blue-200 leading-relaxed">{item.answer}</p>
-                </div>
-              ))}
-            </div>
-          </motion.section>
-        )}
+      <section id="proyectos" className="dispatch-section dispatch-service-proof dispatch-ppc-proof scroll-mt-24" aria-labelledby="ppc-proof-title">
+        <div className="dispatch-container">
+          <Reveal className="dispatch-section-heading dispatch-section-heading--dark">
+            <h2 id="ppc-proof-title" className="dispatch-display">{copy.proofTitle}</h2>
+            <p>{homeCopy.es.portfolio.subtitle}</p>
+          </Reveal>
+          <StaggerGroup as="div" className="dispatch-service-proof__grid">
+            {homeCopy.es.portfolio.projects.map((project) => (
+              <StaggerItem as="article" key={project.title}>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <ul className="dispatch-ppc-proof__tags" aria-label={`Tecnologías y ámbito de ${project.title}`}>
+                  {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+          <Link href="/#casos" className="dispatch-text-link">Explorar los proyectos en detalle</Link>
+        </div>
+      </section>
 
-        {/* Enlaces relacionados (opcional) */}
-        {copy.related && (
-          <motion.section variants={fadeInUp} className="mb-16">
-            <h2 className="text-3xl font-bold text-white mb-8 text-center">{copy.related.title}</h2>
-            <div className="grid md:grid-cols-2 gap-4">
+      <ProcessSection locale="es" />
+
+      {copy.faq && (
+        <FaqSection
+          locale="es"
+          content={{
+            title: copy.faq.title,
+            subtitle: 'Respuestas claras antes de tomar una decisión.',
+            items: copy.faq.items,
+          }}
+          id="ppc-faq"
+          split
+        />
+      )}
+
+      {copy.related && (
+        <section className="dispatch-section dispatch-ppc-related" aria-labelledby="ppc-related-title">
+          <div className="dispatch-container">
+            <Reveal className="dispatch-section-heading">
+              <h2 id="ppc-related-title" className="dispatch-display">{copy.related.title}</h2>
+            </Reveal>
+            <StaggerGroup as="div" className="dispatch-ppc-grid">
               {copy.related.links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="block bg-white/5 backdrop-blur-lg rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-colors"
-                >
-                  <span className="block text-lg font-bold text-white">{link.label}</span>
-                  <span className="block text-blue-200 text-sm mt-2 leading-relaxed">{link.description}</span>
-                </Link>
+                <StaggerItem as="article" key={link.href}>
+                  <h3><Link href={link.href}>{link.label}</Link></h3>
+                  <p>{link.description}</p>
+                </StaggerItem>
               ))}
-            </div>
-          </motion.section>
-        )}
+            </StaggerGroup>
+          </div>
+        </section>
+      )}
 
-        {/* CTA final */}
-        <motion.section variants={fadeInUp} className="text-center mb-16">
-          <h2 className="text-3xl font-bold text-white mb-4">{copy.ctaFinal.title}</h2>
-          <p className="text-blue-200 mb-6 max-w-2xl mx-auto">{copy.ctaFinal.subtitle}</p>
-          <a
-            href="#formulario"
-            onClick={() =>
-              trackEvent(GA_EVENTS.CONTACT_CLICK, {
-                event_label: `ppc_${copy.key}_final`,
-              })
-            }
-            className="inline-block px-8 py-3.5 text-lg font-bold text-white rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 shadow-lg shadow-violet-900/30 transition-all hover:scale-105"
-          >
-            {copy.ctaPrimary}
-          </a>
-        </motion.section>
+      <section className="dispatch-final-cta" aria-labelledby="ppc-final-title">
+        <div className="dispatch-container">
+          <Reveal>
+            <h2 id="ppc-final-title" className="dispatch-display">{copy.ctaFinal.title}</h2>
+            <p>{copy.ctaFinal.subtitle}</p>
+            <a
+              href="#formulario"
+              onClick={() => trackEvent(GA_EVENTS.CONTACT_CLICK, { event_label: `${contactLabel}_final` })}
+              className="dispatch-button"
+            >
+              {copy.ctaPrimary}
+            </a>
+          </Reveal>
+        </div>
+      </section>
 
-        {/* Formulario + contacto directo */}
-        <motion.section variants={fadeInUp} id="formulario" className="scroll-mt-28">
-          <ContactForm locale="es" />
-          <div className="mt-6 text-center">
-            <p className="text-blue-300/80 text-sm mb-3">¿Prefieres hablar directamente?</p>
-            <div className="flex flex-wrap justify-center gap-4">
+      <section id="formulario" className="dispatch-diagnostic scroll-mt-24" aria-label={copy.ctaPrimary}>
+        <div className="dispatch-container dispatch-diagnostic__inner">
+          <aside className="dispatch-diagnostic-aside" aria-labelledby="ppc-diagnostic-title">
+            <h2 id="ppc-diagnostic-title">{homeCopy.es.diagnostic.title}</h2>
+            <ul>
+              {homeCopy.es.diagnostic.items.map((item) => (
+                <li key={item}>
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m5 12 4 4L19 6" />
+                  </svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="dispatch-direct-contact">
+              <p>¿Prefieres hablar directamente?</p>
               <a
                 href={WHATSAPP_URL}
-                onClick={(e) => {
-                  e.preventDefault();
-                  trackOutboundContact(WHATSAPP_URL, GA_EVENTS.WHATSAPP_CLICK, `ppc_${copy.key}`);
+                onClick={(event) => {
+                  event.preventDefault();
+                  trackOutboundContact(WHATSAPP_URL, GA_EVENTS.WHATSAPP_CLICK, contactLabel);
                 }}
-                className="px-5 py-2.5 rounded-full bg-white/5 border border-white/15 text-blue-100 text-sm font-medium hover:bg-white/10 transition-all"
               >
-                💬 WhatsApp
+                WhatsApp
               </a>
               <a
                 href="mailto:arturo@legasint.com"
-                onClick={(e) => {
-                  e.preventDefault();
-                  trackOutboundContact('mailto:arturo@legasint.com', GA_EVENTS.EMAIL_CLICK, `ppc_${copy.key}`);
+                onClick={(event) => {
+                  event.preventDefault();
+                  trackOutboundContact('mailto:arturo@legasint.com', GA_EVENTS.EMAIL_CLICK, contactLabel);
                 }}
-                className="px-5 py-2.5 rounded-full bg-white/5 border border-white/15 text-blue-100 text-sm font-medium hover:bg-white/10 transition-all"
               >
-                ✉️ arturo@legasint.com
+                arturo@legasint.com
               </a>
             </div>
-          </div>
-        </motion.section>
-      </motion.div>
+          </aside>
+          <ContactForm locale="es" variant="diagnostic" location={`${contactLabel}_form`} />
+        </div>
+      </section>
     </main>
   );
 }

@@ -1,0 +1,12 @@
+{
+  "generator": "Replicate · bytedance/seedream-5-pro",
+  "prediction": "975gec20e9rmt0d2jcm8pc3a0c",
+  "prompt": "Scene: isometric miniature of a whole company built from frosted glass and graphite on a dark board, on the right two thirds: a small warehouse with shelving, a small factory block, an office block, a delivery truck and a stack of invoices; all of them connected by glowing blue and violet light lines to a single central glass core in the middle that glows softly. Premium isometric 3D render, cinematic tech product visualization. Deep midnight ink-navy background (#111831) fading into deep indigo-violet (#241347) at one corner. Objects made of frosted translucent glass and dark brushed graphite metal, with soft electric blue (#2563EB) and violet (#7C3AED) rim lighting, a few tiny cyan (#22D3EE) accent lights. Faint thin circuit-trace lines etched on a dark reflective floor. Soft volumetric haze, subtle reflections, shallow depth of field. Calm, ordered, minimal, lots of empty dark negative space on the left third of the frame. Absolutely no text, no letters, no numbers, no logos, no people, no screens with interfaces.",
+  "aspect_ratio": "21:9",
+  "generated": "2026-12-20",
+  "variants": {
+    "wide": "erp-empresa-wide.webp",
+    "tall": "erp-empresa-tall.webp (recorte 3:4 centrado en x=0.62)"
+  },
+  "note": "Ilustración abstracta generada con IA para bandas decorativas. No representa proyectos, clientes ni pantallas reales."
+}
