@@ -14,18 +14,22 @@ export interface PpcLandingCopy {
   benefits: { title: string; description: string }[];
   proofTitle: string;
   ctaFinal: { title: string; subtitle: string };
+  intro?: { title: string; paragraphs: string[] };
+  offer?: { title: string; items: { title: string; description: string }[] };
+  faq?: { title: string; items: { question: string; answer: string }[] };
+  related?: { title: string; links: { href: string; label: string; description: string }[] };
 }
 
 export const ppcCopy: Record<PpcServiceKey, PpcLandingCopy> = {
   'software-a-medida': {
     key: 'software-a-medida',
-    metaTitle: 'Desarrollo de Software a Medida para Empresas | Legasint',
+    metaTitle: 'Software a medida para empresas: precio cerrado | Legasint',
     metaDescription:
-      'Desarrollamos software a medida para empresas en España: aplicaciones web, sistemas internos y SaaS. Equipo senior, entregas por sprints y precio cerrado. Pide presupuesto sin compromiso.',
+      'Software a medida para pymes que dependen de Excel, correo y WhatsApp: ERP, apps web y SaaS. Alcance, plazos y precio cerrado antes de empezar.',
     h1: 'Desarrollo de software a medida',
     tagline:
-      'Aplicaciones web, sistemas internos y plataformas SaaS diseñadas para tus procesos. Equipo senior, entregas por sprints y precio cerrado desde el día uno.',
-    ctaPrimary: 'Solicitar presupuesto sin compromiso',
+      'Para pymes que hoy sostienen pedidos, almacén o gestión interna con Excel, correo y WhatsApp: aplicaciones web, sistemas internos y SaaS diseñados para tu forma de trabajar. Precio cerrado y entregas por sprints.',
+    ctaPrimary: 'Pide tu diagnóstico gratuito de 30 minutos',
     benefitsTitle: 'Por qué empresas como la tuya nos eligen',
     benefits: [
       {
@@ -47,8 +51,91 @@ export const ppcCopy: Record<PpcServiceKey, PpcLandingCopy> = {
     ],
     proofTitle: 'Software real que ya está en producción',
     ctaFinal: {
-      title: '¿Hablamos de tu proyecto?',
-      subtitle: 'Cuéntanos qué necesitas y te preparamos una propuesta cerrada en menos de 24 horas.',
+      title: '¿Qué proceso os quita más tiempo?',
+      subtitle: 'En el diagnóstico gratuito de 30 minutos lo revisamos contigo, detectamos el cuello de botella y te decimos si compensa desarrollar o basta con conectar lo que ya usáis. Respuesta en menos de 24 horas.',
+    },
+    intro: {
+      title: 'Qué es el software a medida y cuándo compensa',
+      paragraphs: [
+        'El software a medida es una herramienta diseñada a partir de cómo trabaja tu empresa: tus pedidos, tus expedientes, tus reglas. No adaptas tu proceso a un programa genérico; el programa se adapta a ti.',
+        'Compensa cuando el proceso se sostiene con parches: pedidos que llegan por WhatsApp y se copian a una hoja de cálculo, datos que se teclean dos veces entre el ERP y la tienda online o informes que alguien monta a mano cada semana.',
+        'Y a veces no compensa. Si una herramienta estándar resuelve el problema, o basta con conectar las que ya usáis, te lo decimos en el diagnóstico gratuito antes de proponer ningún desarrollo.',
+      ],
+    },
+    offer: {
+      title: 'Qué podemos desarrollar para tu empresa',
+      items: [
+        {
+          title: 'ERP y sistemas internos',
+          description: 'Pedidos, almacén, producción o gestión interna en una sola herramienta, con las pantallas, campos y reglas que ya usa tu equipo.',
+        },
+        {
+          title: 'Aplicaciones web y SaaS',
+          description: 'Portales para clientes o proveedores y plataformas que vendes a otras empresas como servicio.',
+        },
+        {
+          title: 'MVP y prototipos',
+          description: 'Una primera versión funcional para validar una idea con usuarios reales antes de invertir en el producto completo.',
+        },
+        {
+          title: 'Integraciones con lo que ya usáis',
+          description: 'Conectamos ERP, CRM, tienda online y hojas de cálculo con APIs y webhooks para que nadie copie datos a mano.',
+        },
+      ],
+    },
+    faq: {
+      title: 'Preguntas frecuentes sobre software a medida',
+      items: [
+        {
+          question: '¿Cuánto cuesta un software a medida?',
+          answer: 'Depende del alcance: pantallas, usuarios, integraciones y datos que haya que migrar. Por eso empezamos con un diagnóstico gratuito de 30 minutos y después te damos una propuesta con alcance, plazos y precio cerrado. Lo que firmamos es lo que pagas.',
+        },
+        {
+          question: '¿Cuánto se tarda en tenerlo funcionando?',
+          answer: 'Trabajamos por sprints: ves una parte del software funcionando desde las primeras entregas, no al final del proyecto. El plazo total queda fijado en la propuesta según el alcance.',
+        },
+        {
+          question: '¿Software a medida o un programa estándar?',
+          answer: 'Si tu proceso es estándar, un programa estándar suele ser más rápido y barato. El software a medida tiene sentido cuando tu forma de trabajar es lo que te diferencia o cuando ninguna herramienta encaja sin parches. Si no hace falta desarrollar, te lo diremos.',
+        },
+        {
+          question: '¿Se puede conectar con las herramientas que ya usamos?',
+          answer: 'Sí. Lo integramos con tu ERP, CRM, tienda online u hojas de cálculo mediante APIs y webhooks, para que los datos pasen de un sistema a otro sin copiarlos a mano.',
+        },
+        {
+          question: '¿Con quién hablo durante el proyecto?',
+          answer: 'Con quien desarrolla tu software. Sin intermediarios ni gestores de gestores: las decisiones se toman con la persona que las va a programar.',
+        },
+        {
+          question: '¿Quién mantiene el software después de la entrega?',
+          answer: 'Nos encargamos del despliegue, la documentación y el mantenimiento evolutivo, para que el software siga al día cuando cambie tu proceso.',
+        },
+      ],
+    },
+    related: {
+      title: 'Sigue leyendo',
+      links: [
+        {
+          href: '/erp-a-medida',
+          label: 'ERP a medida',
+          description: 'Ventas, compras, almacén y producción en un solo sistema adaptado a tu proceso.',
+        },
+        {
+          href: '/automatizacion-ia',
+          label: 'Automatización con IA',
+          description: 'Documentos, clasificación de entradas y tareas repetitivas dentro de tus herramientas actuales.',
+        },
+        {
+          href: '/blog/cuanto-cuesta-software-a-medida-2026',
+          label: 'Cuánto cuesta el software a medida',
+          description: 'Qué factores mueven el precio de un desarrollo y cómo evitar sorpresas.',
+        },
+        {
+          href: '/blog/7-senales-software-a-medida',
+          label: 'Señales de que necesitas software a medida',
+          description: 'Cómo saber si tu empresa ya ha superado las hojas de cálculo y las herramientas genéricas.',
+        },
+      ],
     },
   },
   'cto-as-a-service': {
