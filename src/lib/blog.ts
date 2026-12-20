@@ -114,6 +114,8 @@ export function getAdjacentPosts(slug: string, locale: string = 'es'): AdjacentP
   return { previous, next };
 }
 
+export { decodeTagParam, encodeTagSegment } from './tags';
+
 export function getAllTags(locale: string = 'es'): string[] {
   return getLocaleIndex(locale).tags;
 }

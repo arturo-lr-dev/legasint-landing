@@ -40,6 +40,241 @@
       "source": "/blog/en/legal-tech-tools-software-comparison-law-firms-2026",
       "destination": "/blog/en/legal-tech-tools-law-firms-2026",
       "permanent": true
+    },
+    {
+      "source": "/blog/en/ai-act-compliance-law-firms",
+      "destination": "/blog/en/ai-act-implementation-spanish-law-firms",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/ai-act-guide-law-firms-2026",
+      "destination": "/blog/en/ai-act-implementation-spanish-law-firms",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/ai-act-impact-law-firms",
+      "destination": "/blog/en/ai-act-implementation-spanish-law-firms",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/ai-act-implementation-2026",
+      "destination": "/blog/en/eu-ai-act-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/ai-act-implementation-companies",
+      "destination": "/blog/en/eu-ai-act-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/ai-act-implementation-law-firms-2026",
+      "destination": "/blog/en/ai-act-implementation-spanish-law-firms",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/ai-act-implementation-spanish-companies",
+      "destination": "/blog/en/eu-ai-act-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/ai-act-law-firms-2026",
+      "destination": "/blog/en/ai-act-implementation-spanish-law-firms",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/ai-act-law-firms",
+      "destination": "/blog/en/ai-act-implementation-spanish-law-firms",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/ai-act-legal-sector-2026",
+      "destination": "/blog/en/ai-act-implementation-spanish-law-firms",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/ai-act-legal-services-2026",
+      "destination": "/blog/en/ai-act-implementation-spanish-law-firms",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/ai-act-practical-guide-2026",
+      "destination": "/blog/en/eu-ai-act-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/eu-ai-act-2026-impact-law-firms",
+      "destination": "/blog/en/ai-act-implementation-spanish-law-firms",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/eu-ai-act-compliance-guide",
+      "destination": "/blog/en/eu-ai-act-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/eu-ai-act-compliance-legal-sector",
+      "destination": "/blog/en/ai-act-implementation-spanish-law-firms",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/eu-ai-act-guide-law-firms",
+      "destination": "/blog/en/ai-act-implementation-spanish-law-firms",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/eu-ai-act-implementation-2026",
+      "destination": "/blog/en/eu-ai-act-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/eu-ai-act-legal-services-2026",
+      "destination": "/blog/en/ai-act-implementation-spanish-law-firms",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/practical-guide-ai-act-2026",
+      "destination": "/blog/en/eu-ai-act-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-act-cumplimiento-despachos",
+      "destination": "/blog/implementacion-ai-act-despachos-espanoles",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-act-despachos-legales",
+      "destination": "/blog/implementacion-ai-act-despachos-espanoles",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-act-implementacion-2026",
+      "destination": "/blog/reglamento-ia-europeo-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-act-servicios-juridicos-2026",
+      "destination": "/blog/implementacion-ai-act-despachos-espanoles",
+      "permanent": true
+    },
+    {
+      "source": "/blog/compliance-ai-act-despachos-abogados",
+      "destination": "/blog/implementacion-ai-act-despachos-espanoles",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cumplimiento-reglamento-ia-ue-2026",
+      "destination": "/blog/reglamento-ia-europeo-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/guia-ai-act-despachos-2026",
+      "destination": "/blog/implementacion-ai-act-despachos-espanoles",
+      "permanent": true
+    },
+    {
+      "source": "/blog/guia-practica-ai-act-2026",
+      "destination": "/blog/reglamento-ia-europeo-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ia-act-impacto-despachos-legales",
+      "destination": "/blog/implementacion-ai-act-despachos-espanoles",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ia-act-implementacion-empresas",
+      "destination": "/blog/reglamento-ia-europeo-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ia-act-sector-legal-2026",
+      "destination": "/blog/implementacion-ai-act-despachos-espanoles",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ia-act-servicios-juridicos-2026",
+      "destination": "/blog/implementacion-ai-act-despachos-espanoles",
+      "permanent": true
+    },
+    {
+      "source": "/blog/implementacion-ai-act-empresas-espanolas",
+      "destination": "/blog/reglamento-ia-europeo-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/implementacion-ia-act-despachos-2026",
+      "destination": "/blog/implementacion-ai-act-despachos-espanoles",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ley-ia-europea-2026-impacto-despachos",
+      "destination": "/blog/implementacion-ai-act-despachos-espanoles",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ley-ia-europea-cumplimiento-sector-legal",
+      "destination": "/blog/implementacion-ai-act-despachos-espanoles",
+      "permanent": true
+    },
+    {
+      "source": "/blog/reglamento-ia-despachos-abogados-2026",
+      "destination": "/blog/implementacion-ai-act-despachos-espanoles",
+      "permanent": true
+    },
+    {
+      "source": "/blog/reglamento-ia-europa-guia-despachos",
+      "destination": "/blog/implementacion-ai-act-despachos-espanoles",
+      "permanent": true
+    },
+    {
+      "source": "/blog/reglamento-ia-europeo-guia-cumplimiento",
+      "destination": "/blog/reglamento-ia-europeo-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/reglamento-ia-guia-practica-2026",
+      "destination": "/blog/reglamento-ia-europeo-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/reglamento-ia-ue-implementacion-2026",
+      "destination": "/blog/reglamento-ia-europeo-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/senales-software-a-medida-2026",
+      "destination": "/blog/7-senales-software-a-medida",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cto-as-a-service-direccion-tecnica-sin-contratar",
+      "destination": "/blog/cto-as-a-service-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/erp-a-medida-sistemas-estandar",
+      "destination": "/blog/erp-a-medida-vs-estandar-cuando-merece-desarrollar-custom",
+      "permanent": true
+    },
+    {
+      "source": "/blog/como-validar-idea-app-antes-invertir-desarrollo-2026",
+      "destination": "/blog/validar-idea-tecnologica",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/how-to-validate-app-idea-before-development-2026",
+      "destination": "/blog/en/validate-tech-idea",
+      "permanent": true
+    },
+    {
+      "source": "/blog/digital-omnibus-eu-2026-simplificacion-normativa-ia-proteccion-datos",
+      "destination": "/blog/digital-omnibus-2026-simplificacion-normativa-europa",
+      "permanent": true
+    },
+    {
+      "source": "/blog/en/digital-omnibus-eu-2026-regulatory-simplification-ai-data-protection",
+      "destination": "/blog/en/digital-omnibus-2026-regulatory-simplification-europe",
+      "permanent": true
     }
   ],
   "headers": [

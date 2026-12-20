@@ -6,7 +6,7 @@ import type { Locale } from '@/i18n/home-copy';
 import { sceneSrc, scenes, type SceneId } from '@/data/scenes';
 import { useMotionEnabled } from './motion';
 
-function SceneImage({ id, alt }: { id: SceneId; alt: string }) {
+function SceneImage({ id, alt, eager = false }: { id: SceneId; alt: string; eager?: boolean }) {
   const scene = scenes[id];
   return (
     <picture>
@@ -16,7 +16,7 @@ function SceneImage({ id, alt }: { id: SceneId; alt: string }) {
         width={scene.width}
         height={scene.height}
         alt={alt}
-        loading="lazy"
+        loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         style={{ objectPosition: scene.focus }}
       />
@@ -72,7 +72,7 @@ export function SceneBackdrop({ id }: { id: SceneId }) {
   return (
     <div ref={ref} className="dispatch-scene-backdrop" aria-hidden="true">
       <motion.div className="dispatch-scene-backdrop__media" style={enabled ? { y } : undefined}>
-        <SceneImage id={id} alt="" />
+        <SceneImage id={id} alt="" eager />
       </motion.div>
     </div>
   );

@@ -18,6 +18,9 @@ const serviceIds: Record<PpcLandingCopy['key'], ServiceId> = {
   'software-a-medida': 'software',
   'automatizacion-ia': 'ia',
   'cto-as-a-service': 'consultoria',
+  'desarrollo-saas': 'software',
+  'crm-a-medida': 'software',
+  'desarrollo-mvp': 'software',
 };
 
 const WHATSAPP_URL =
@@ -27,17 +30,26 @@ const sceneIds: Record<PpcLandingCopy['key'], SceneId> = {
   'software-a-medida': 'sam-encaje',
   'automatizacion-ia': 'ia-prisma',
   'cto-as-a-service': 'cto-mapa',
+  'desarrollo-saas': 'sam-encaje',
+  'crm-a-medida': 'erp-empresa',
+  'desarrollo-mvp': 'sam-encaje',
 };
 
+const PPC_KEYS: PpcLandingCopy['key'][] = ['software-a-medida', 'automatizacion-ia', 'cto-as-a-service'];
+
 export default function PpcLanding({ copy }: { copy: PpcLandingCopy }) {
+  // Las landings orgánicas (seo-landing-copy) reutilizan este componente: su analítica
+  // no debe mezclarse con la de las campañas de Google Ads.
+  const channel = PPC_KEYS.includes(copy.key) ? 'ppc' : 'seo';
+
   useEffect(() => {
-    trackEvent('ppc_landing_view', {
-      event_category: 'ppc',
+    trackEvent(`${channel}_landing_view`, {
+      event_category: channel,
       event_label: copy.key,
     });
-  }, [copy.key]);
+  }, [channel, copy.key]);
 
-  const contactLabel = `ppc_${copy.key}`;
+  const contactLabel = `${channel}_${copy.key}`;
 
   return (
     <main id="main-content" className={`dispatch-home ppc-page ppc-page--${copy.key}`}>

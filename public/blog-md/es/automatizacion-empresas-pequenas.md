@@ -1,14 +1,14 @@
 ---
-title: "Automatización: por dónde empezar en una empresa pequeña"
+title: "Automatizar tu pequeña empresa: por dónde empezar"
 date: "2026-02-16"
 language: "es"
 canonical: "https://legasint.com/blog/automatizacion-empresas-pequenas"
 tags: ["Automatización", "Transformación Digital", "PYME"]
 ---
 
-# Automatización: por dónde empezar en una empresa pequeña
+# Automatizar tu pequeña empresa: por dónde empezar
 
-Guía práctica para implementar automatización en pequeñas empresas sin invertir fortunas. Descubre los quick wins que transformarán tu operación.
+Por dónde empezar a automatizar una empresa pequeña: 5 automatizaciones sencillas, cómo priorizarlas y cuándo no conviene automatizar todavía.
 
 ## El mito de la automatización cara
 
@@ -166,11 +166,13 @@ Si solo vas a hacer una cosa después de leer esto:
 
 ## ¿Necesitas ayuda?
 
-La automatización no requiere ser ingeniero, pero sí requiere tiempo y conocimiento técnico. Si tu equipo no tiene ancho de banda para implementar esto, es exactamente el tipo de proyecto que podemos resolver en **LegaSInt**.
+La automatización no requiere ser ingeniero, pero sí requiere tiempo y conocimiento técnico. Si tu equipo no tiene ancho de banda para implementar esto, es exactamente el tipo de proyecto que podemos resolver en **Legasint**.
 
-Nuestro approach:
-- **Auditoría de procesos (gratis):** Identificamos tus mayores oportunidades de automatización
-- **Implementación incremental:** Quick wins primero, proyectos grandes después
-- **Formación incluida:** Tu equipo aprende a gestionar las automatizaciones
+Cómo trabajamos:
+- **Diagnóstico gratuito de 30 minutos:** revisamos tu proceso y detectamos tus mayores oportunidades de automatización
+- **Implementación incremental:** quick wins primero, proyectos grandes después
+- **Formación incluida:** tu equipo aprende a gestionar las automatizaciones
 
-[Hablemos de cómo automatizar tu negocio →](/contacto)
+Si quieres automatizar con IA dentro de tus herramientas actuales, mira cómo lo hacemos en [automatización e inteligencia artificial](/automatizacion-ia).
+
+[Pide tu diagnóstico gratuito de 30 minutos →](/#diagnostico)

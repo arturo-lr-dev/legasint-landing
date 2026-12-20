@@ -1,12 +1,12 @@
 ---
-title: "ERP a Medida para Pymes: ¿Cuándo Merece la Pena vs. Odoo/SAP?"
+title: "ERP a medida para pymes: cuándo compensa"
 date: "2026-10-01"
 language: "es"
 canonical: "https://legasint.com/blog/erp-a-medida-pymes"
 tags: ["ERP a medida", "pymes", "Odoo", "SAP", "software a medida"]
 ---
 
-# ERP a Medida para Pymes: ¿Cuándo Merece la Pena vs. Odoo/SAP?
+# ERP a medida para pymes: cuándo compensa
 
 Análisis práctico para pymes: cuándo un ERP a medida supera a soluciones estándar como Odoo, SAP o Dynamics, con costes reales y casos de éxito.
 

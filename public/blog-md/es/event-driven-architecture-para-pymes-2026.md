@@ -1,14 +1,14 @@
 ---
-title: "Event-driven architecture para pymes: guía práctica 2026"
+title: "Event-driven architecture para pymes: guía 2026"
 date: "2026-10-31"
 language: "es"
 canonical: "https://legasint.com/blog/event-driven-architecture-para-pymes-2026"
 tags: ["arquitectura de software", "event-driven architecture", "integraciones", "desarrollo a medida", "pymes", "sistemas distribuidos", "2026"]
 ---
 
-# Event-driven architecture para pymes: guía práctica 2026
+# Event-driven architecture para pymes: guía 2026
 
-Qué es la arquitectura orientada a eventos y cuándo merece la pena en una pyme: comparativa con REST y lotes, pasos de adopción, herramientas (RabbitMQ, Kafka, SQS) y casos reales con números de factura.
+Qué es la arquitectura orientada a eventos y cuándo compensa en una pyme: comparativa con REST, pasos para adoptarla y herramientas (RabbitMQ, Kafka, SQS).
 
 ## Las 340 ventas de un producto con 80 unidades en stock
 

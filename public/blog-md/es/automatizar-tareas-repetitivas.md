@@ -263,4 +263,4 @@ Tu yo del futuro te lo agradecerá.
 
 ---
 
-¿Quieres identificar qué automatizar en tu negocio y cómo implementarlo sin complicaciones? [Hablemos](/contacto) y diseñamos tu plan de automatización a medida.
+¿Quieres identificar qué automatizar en tu negocio y cómo implementarlo sin complicaciones? Mira cómo hacemos la [automatización con IA dentro de tus herramientas actuales](/automatizacion-ia) o [pide tu diagnóstico gratuito de 30 minutos](/#diagnostico): te llevas las oportunidades de automatización priorizadas por impacto y complejidad.

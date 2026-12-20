@@ -1,14 +1,14 @@
 ---
-title: "Integraciones Críticas: Cómo Conectar Tu ERP a Medida con el Resto de Tu Stack"
+title: "Integrar tu ERP a medida con CRM y ecommerce"
 date: "2026-10-03"
 language: "es"
 canonical: "https://legasint.com/blog/integraciones-erp-a-medida"
 tags: ["ERP a medida", "integraciones", "APIs", "webhooks", "arquitectura"]
 ---
 
-# Integraciones Críticas: Cómo Conectar Tu ERP a Medida con el Resto de Tu Stack
+# Integrar tu ERP a medida con CRM y ecommerce
 
-Guía práctica para integrar un ERP a medida con CRM, e-commerce, producción y otros sistemas: APIs, webhooks, ETL y patrones de arquitectura.
+Conecta tu ERP a medida con CRM, ecommerce y producción sin copiar datos a mano: APIs, webhooks y ETL explicados con criterio práctico para pymes.
 
 ## El ERP No Vive Solo — Y Cada Integración Es un Punto de Fallo de €10.000
 

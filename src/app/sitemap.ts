@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { getAllPosts, getAllTags, getPostsByTag } from '@/lib/blog';
+import { getAllPosts } from '@/lib/blog';
 import { getAlternateSlug } from '@/lib/slug-mapping';
 
 export const dynamic = 'force-static';
@@ -22,7 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: BASE_URL,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 1,
       alternates: {
@@ -35,7 +34,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/en`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.9,
       alternates: {
@@ -48,7 +46,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/diagnostico`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.9,
       alternates: {
@@ -61,7 +58,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/en/diagnostico`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.9,
       alternates: {
@@ -74,7 +70,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/contacto`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.8,
       alternates: {
@@ -87,7 +82,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/contact`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.8,
       alternates: {
@@ -100,7 +94,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/servicios`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.9,
       alternates: {
@@ -113,7 +106,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/services`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.9,
       alternates: {
@@ -126,7 +118,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/erp-a-medida`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.9,
       alternates: {
@@ -139,7 +130,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/custom-erp`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.9,
       alternates: {
@@ -152,19 +142,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/software-a-medida`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${BASE_URL}/cto-as-a-service`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${BASE_URL}/automatizacion-ia`,
-      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/desarrollo-saas`,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/crm-a-medida`,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/desarrollo-mvp`,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
@@ -236,46 +238,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  // Tag pages (hreflang only when the tag exists in the other language)
-  const esTags = getAllTags('es').map((tag) => {
-    const encoded = encodeURIComponent(tag.toLowerCase());
-    const hasEnVersion = getPostsByTag(tag, 'en').length > 0;
-    return {
-      url: `${BASE_URL}/blog/tag/${encoded}`,
-      lastModified: latestDate(getPostsByTag(tag, 'es').map((p) => p.date), currentDate),
-      changeFrequency: 'weekly' as const,
-      priority: 0.4,
-      ...(hasEnVersion && {
-        alternates: {
-          languages: {
-            es: `${BASE_URL}/blog/tag/${encoded}`,
-            en: `${BASE_URL}/blog/en/tag/${encoded}`,
-            'x-default': `${BASE_URL}/blog/tag/${encoded}`,
-          },
-        },
-      }),
-    };
-  });
+  // Las páginas de etiqueta son noindex (navegación): no van al sitemap.
 
-  const enTags = getAllTags('en').map((tag) => {
-    const encoded = encodeURIComponent(tag.toLowerCase());
-    const hasEsVersion = getPostsByTag(tag, 'es').length > 0;
-    return {
-      url: `${BASE_URL}/blog/en/tag/${encoded}`,
-      lastModified: latestDate(getPostsByTag(tag, 'en').map((p) => p.date), currentDate),
-      changeFrequency: 'weekly' as const,
-      priority: 0.4,
-      ...(hasEsVersion && {
-        alternates: {
-          languages: {
-            en: `${BASE_URL}/blog/en/tag/${encoded}`,
-            es: `${BASE_URL}/blog/tag/${encoded}`,
-            'x-default': `${BASE_URL}/blog/tag/${encoded}`,
-          },
-        },
-      }),
-    };
-  });
-
-  return [...staticPages, ...spanishPosts, ...englishPosts, ...esTags, ...enTags];
+  return [...staticPages, ...spanishPosts, ...englishPosts];
 }

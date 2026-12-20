@@ -236,4 +236,4 @@ Y cuando dudes, empieza refactorizando. Siempre puedes decidir reconstruir despu
 
 ---
 
-**¿Necesitas ayuda para decidir?** En LegaSint auditamos tu código y te damos una recomendación honesta: refactorizar, reconstruir, o enfoque híbrido. Sin compromiso, sin presión. [Contáctanos](/contacto)
+**¿Necesitas ayuda para decidir?** En Legasint hacemos [auditoría técnica y dirección tecnológica externa](/cto-as-a-service) y te damos una recomendación honesta: refactorizar, reconstruir o enfoque híbrido. Empieza con un [diagnóstico gratuito de 30 minutos](/#diagnostico), sin compromiso.

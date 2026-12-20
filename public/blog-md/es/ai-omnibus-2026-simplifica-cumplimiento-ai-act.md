@@ -1,12 +1,12 @@
 ---
-title: "AI Omnibus 2026: Cómo simplifica el cumplimiento del AI Act para empresas y despachos"
+title: "AI Omnibus: el AI Act más simple para empresas"
 date: "2026-08-15"
 language: "es"
 canonical: "https://legasint.com/blog/ai-omnibus-2026-simplifica-cumplimiento-ai-act"
 tags: ["AI Act", "AI Omnibus", "cumplimiento", "simplificación normativa", "UE 2026", "despachos"]
 ---
 
-# AI Omnibus 2026: Cómo simplifica el cumplimiento del AI Act para empresas y despachos
+# AI Omnibus: el AI Act más simple para empresas
 
 Análisis del AI Omnibus de 2026: enmiendas al AI Act que reducen la carga regulatoria, simplifican obligaciones para pymes y aceleran la innovación en Europa.
 

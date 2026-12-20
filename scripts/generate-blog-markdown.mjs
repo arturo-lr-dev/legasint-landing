@@ -13,6 +13,7 @@ const outBase = path.join(root, 'public', 'blog-md');
 const BASE_URL = 'https://legasint.com';
 
 let count = 0;
+let removed = 0;
 
 for (const locale of ['es', 'en']) {
   const localeDir = path.join(blogDir, locale);
@@ -22,6 +23,16 @@ for (const locale of ['es', 'en']) {
   fs.mkdirSync(outDir, { recursive: true });
 
   const files = fs.readdirSync(localeDir).filter((f) => f.endsWith('.mdx'));
+
+  // Drop copies of posts that no longer exist (deleted or merged with a 301),
+  // otherwise /blog-md/ keeps serving them.
+  const liveSlugs = new Set(files.map((f) => f.replace(/\.mdx$/, '')));
+  for (const existing of fs.readdirSync(outDir).filter((f) => f.endsWith('.md'))) {
+    if (!liveSlugs.has(existing.replace(/\.md$/, ''))) {
+      fs.unlinkSync(path.join(outDir, existing));
+      removed++;
+    }
+  }
 
   for (const file of files) {
     const slug = file.replace(/\.mdx$/, '');
@@ -51,4 +62,4 @@ ${content.trim()}
   }
 }
 
-console.log(`blog-md: ${count} markdown files generated`);
+console.log(`blog-md: ${count} markdown files generated, ${removed} stale removed`);

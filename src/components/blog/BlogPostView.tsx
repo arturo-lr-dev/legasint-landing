@@ -4,6 +4,7 @@ import BlogImage from './BlogImage';
 import { BlogPost, BlogPostMeta, TocItem } from '@/lib/blog';
 import { TableOfContents } from './TableOfContents';
 import BlogPostInteractions from './BlogPostInteractions';
+import { getServiceLinks } from '@/lib/service-links';
 
 interface BlogPostViewProps {
   post: BlogPost;
@@ -62,6 +63,18 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({ post, children, prev
           {hasToc && <div className="dispatch-article-toc--mobile"><TableOfContents items={tocItems} locale={post.locale} variant="inline" /></div>}
           <div className="prose">{children}</div>
           <BlogPostInteractions post={post} />
+
+          <section className="dispatch-related" aria-labelledby="service-links-title">
+            <h2 id="service-links-title">{isEs ? '¿Lo aplicamos a tu empresa?' : 'Want to apply this to your company?'}</h2>
+            <div className="dispatch-related-grid">
+              {getServiceLinks(post).map((link) => (
+                <Link key={link.href} href={link.href}>
+                  <h3>{link.label}</h3>
+                  <p>{link.description}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
 
           {(previousPost || nextPost) && (
             <nav className="dispatch-article-nav" aria-label={isEs ? 'Más artículos' : 'More articles'}>

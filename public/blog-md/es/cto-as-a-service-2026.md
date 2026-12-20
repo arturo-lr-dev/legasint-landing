@@ -1,12 +1,12 @@
 ---
-title: "CTO as a Service: Cómo Tener Dirección Técnica Sin Contratar un CTO de €120.000"
+title: "CTO as a Service: dirección técnica sin CTO fijo"
 date: "2026-10-26"
 language: "es"
 canonical: "https://legasint.com/blog/cto-as-a-service-2026"
 tags: ["CTO as a Service", "Estrategia Técnica", "Startups", "PYME", "Liderazgo Técnico"]
 ---
 
-# CTO as a Service: Cómo Tener Dirección Técnica Sin Contratar un CTO de €120.000
+# CTO as a Service: dirección técnica sin CTO fijo
 
 CTO as a Service: qué es, cuánto cuesta y casos reales donde una pyme accede a dirección técnica senior sin el coste de un ejecutivo a tiempo completo.
 
@@ -26,7 +26,7 @@ El ahorro de €60.000 les costó €300.000 en problemas.
 
 ## Qué es CTO as a Service
 
-Es acceder a **dirección técnica senior** sin contratar a tiempo completo. Un CTO experimentado que trabaja contigo 2-10 días al mes, según necesites.
+Es acceder a **[dirección técnica senior](/cto-as-a-service)** sin contratar a tiempo completo. Un CTO experimentado que trabaja contigo 2-10 días al mes, según necesites.
 
 No es un consultor que viene, habla y se va. Es un miembro del equipo que:
 - Define arquitectura y stack tecnológico
@@ -143,7 +143,7 @@ No es "¿puedo pagar un CTO?" sino "¿puedo permitirme no tener dirección técn
 
 Si tu negocio depende del software para crecer (y en 2026, casi todos dependen), la dirección técnica no es un lujo. Es infraestructura.
 
-**[Hablemos de tu situación técnica →](/contacto)**
+**[Solicita tu diagnóstico gratuito de 30 minutos →](/#diagnostico)**
 
 Analizaremos tu equipo, tu arquitectura y tus necesidades. Te diremos si CTO as a Service tiene sentido para ti, o si necesitas otra solución.
 

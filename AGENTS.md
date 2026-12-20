@@ -41,6 +41,7 @@ Cuenta GA: **LEGASINT** (`accounts/341886678`)
 - `docs/SEARCH-CAMPAIGN-SETUP.md` — guía de la campaña Search (keywords, anuncios, negativas)
 - `docs/ADS-2026-08-29.md` — diagnóstico PMax
 - `docs/negative-keywords-2026-09-11.md` — lista de keywords negativas para pegar en Google Ads (nivel campaña)
+- `docs/SEO-AUDIT-2026-12-20.md` — auditoría de visibilidad (Search Console + DataForSEO): solo el grupo ERP tiene tracción (~2,2k impr., pos ~55, en /erp-a-medida); 1.090 URLs sin indexar causadas por las etiquetas (canónica doble codificada, 404 del selector de idioma) → etiquetas en noindex y fuera del sitemap; nuevas landings /desarrollo-saas, /crm-a-medida, /desarrollo-mvp; pendientes de marca (Google Business, dirección en el schema, directorios). Ojo: `site:` da falsos negativos de indexación, usar Search Console
 - `docs/LEAD-GEN-PLAYBOOK.md` — plan de captación sin ads (25-sept-2026): oferta diagnóstico gratuito, LinkedIn outbound (2 verticales + plantillas), partnerships, Kit Digital (convocatoria pendiente de reabrir, requisito 100k€ facturación)
 
 ## Browser automation (kimi-webbridge)
