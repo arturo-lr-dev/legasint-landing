@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 import { fadeInUp, staggerContainer } from '@/lib/animations';
 import ContactForm from '@/components/ContactForm';
 import HeroBackground from '@/components/landing/three/HeroBackground';
@@ -86,6 +87,20 @@ export default function PpcLanding({ copy }: { copy: PpcLandingCopy }) {
           </div>
         </motion.section>
 
+        {/* Qué es y cuándo compensa (opcional) */}
+        {copy.intro && (
+          <motion.section variants={fadeInUp} className="mb-16">
+            <h2 className="text-3xl font-bold text-white mb-6 text-center">{copy.intro.title}</h2>
+            <div className="max-w-3xl mx-auto space-y-4">
+              {copy.intro.paragraphs.map((paragraph) => (
+                <p key={paragraph} className="text-lg text-blue-100 leading-relaxed">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </motion.section>
+        )}
+
         {/* Beneficios */}
         <motion.section variants={fadeInUp} className="mb-16">
           <h2 className="text-3xl font-bold text-white mb-8 text-center">
@@ -103,6 +118,24 @@ export default function PpcLanding({ copy }: { copy: PpcLandingCopy }) {
             ))}
           </div>
         </motion.section>
+
+        {/* Qué hacemos (opcional) */}
+        {copy.offer && (
+          <motion.section variants={fadeInUp} className="mb-16">
+            <h2 className="text-3xl font-bold text-white mb-8 text-center">{copy.offer.title}</h2>
+            <div className="grid md:grid-cols-2 gap-6">
+              {copy.offer.items.map((item) => (
+                <div
+                  key={item.title}
+                  className="bg-white/5 backdrop-blur-lg rounded-2xl p-8 border border-white/10 hover:bg-white/10 transition-colors"
+                >
+                  <h3 className="text-xl font-bold text-white mb-3">{item.title}</h3>
+                  <p className="text-blue-200 leading-relaxed">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+        )}
 
         {/* Proceso */}
         <motion.section variants={fadeInUp} className="mb-16">
@@ -122,6 +155,43 @@ export default function PpcLanding({ copy }: { copy: PpcLandingCopy }) {
             ))}
           </div>
         </motion.section>
+
+        {/* Preguntas frecuentes (opcional) */}
+        {copy.faq && (
+          <motion.section variants={fadeInUp} className="mb-16">
+            <h2 className="text-3xl font-bold text-white mb-8 text-center">{copy.faq.title}</h2>
+            <div className="max-w-3xl mx-auto space-y-4">
+              {copy.faq.items.map((item) => (
+                <div
+                  key={item.question}
+                  className="bg-white/5 backdrop-blur-lg rounded-2xl p-6 border border-white/10"
+                >
+                  <h3 className="text-lg font-bold text-white mb-2">{item.question}</h3>
+                  <p className="text-blue-200 leading-relaxed">{item.answer}</p>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+        )}
+
+        {/* Enlaces relacionados (opcional) */}
+        {copy.related && (
+          <motion.section variants={fadeInUp} className="mb-16">
+            <h2 className="text-3xl font-bold text-white mb-8 text-center">{copy.related.title}</h2>
+            <div className="grid md:grid-cols-2 gap-4">
+              {copy.related.links.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="block bg-white/5 backdrop-blur-lg rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-colors"
+                >
+                  <span className="block text-lg font-bold text-white">{link.label}</span>
+                  <span className="block text-blue-200 text-sm mt-2 leading-relaxed">{link.description}</span>
+                </Link>
+              ))}
+            </div>
+          </motion.section>
+        )}
 
         {/* CTA final */}
         <motion.section variants={fadeInUp} className="text-center mb-16">
