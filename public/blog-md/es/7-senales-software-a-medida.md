@@ -16,7 +16,7 @@ Toda empresa empieza igual: un par de hojas de Excel, un Drive compartido y much
 
 El problema no es Excel. El problema es que **tu negocio ha crecido y tus herramientas no**. Lo que antes era una lista de clientes ahora es una base de datos. Lo que antes era un seguimiento simple ahora requiere coordinar cinco departamentos.
 
-Si reconoces estas señales, es momento de considerar software a medida.
+Si reconoces estas señales, es momento de considerar [software a medida](/software-a-medida).
 
 ---
 

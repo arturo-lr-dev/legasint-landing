@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { getAllTags, getPostsByTag } from '@/lib/blog';
+import { decodeTagParam, encodeTagSegment, getAllTags, getPostsByTag } from '@/lib/blog';
 import { BlogList } from '@/components/blog';
 
 interface PageProps {
@@ -8,23 +8,27 @@ interface PageProps {
 
 export async function generateStaticParams() {
   const tags = getAllTags('es');
-  return tags.map((tag) => ({ tag: encodeURIComponent(tag.toLowerCase()) }));
+  return tags.map((tag) => ({ tag: encodeTagSegment(tag) }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tag } = await params;
-  const decodedTag = decodeURIComponent(tag);
-  const hasEnglishVersion = getPostsByTag(decodedTag, 'en').length > 0;
+  const tagName = decodeTagParam(tag);
+  const segment = encodeTagSegment(tagName);
+  const hasEnglishVersion = getPostsByTag(tagName, 'en').length > 0;
 
   return {
-    title: `${decodedTag} - Blog`,
-    description: `Artículos sobre ${decodedTag} en el blog de Legasint.`,
+    title: `${tagName} - Blog`,
+    description: `Artículos sobre ${tagName} en el blog de Legasint.`,
+    // Las páginas de etiqueta son navegación, no contenido propio: fuera del índice,
+    // pero Google sigue los enlaces a los posts.
+    robots: { index: false, follow: true },
     alternates: {
-      canonical: `https://legasint.com/blog/tag/${tag}`,
+      canonical: `https://legasint.com/blog/tag/${segment}`,
       languages: {
-        'es': `https://legasint.com/blog/tag/${tag}`,
-        ...(hasEnglishVersion && { 'en': `https://legasint.com/blog/en/tag/${tag}` }),
-        'x-default': `https://legasint.com/blog/tag/${tag}`,
+        'es': `https://legasint.com/blog/tag/${segment}`,
+        ...(hasEnglishVersion && { 'en': `https://legasint.com/blog/en/tag/${segment}` }),
+        'x-default': `https://legasint.com/blog/tag/${segment}`,
       },
     },
   };
@@ -32,8 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function TagPage({ params }: PageProps) {
   const { tag } = await params;
-  const decodedTag = decodeURIComponent(tag);
-  const posts = getPostsByTag(decodedTag, 'es');
+  const posts = getPostsByTag(decodeTagParam(tag), 'es');
 
   return <BlogList posts={posts} locale="es" />;
 }

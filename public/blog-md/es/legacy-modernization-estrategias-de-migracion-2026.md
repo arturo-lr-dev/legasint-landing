@@ -1,14 +1,14 @@
 ---
-title: "Legacy modernization: estrategias de migración: guía práctica 2026"
+title: "Legacy modernization: 6 estrategias de migración"
 date: "2026-11-03"
 language: "es"
 canonical: "https://legasint.com/blog/legacy-modernization-estrategias-de-migracion-2026"
 tags: ["legacy", "modernizacion", "migracion", "estrategia", "cloud", "roi"]
 ---
 
-# Legacy modernization: estrategias de migración: guía práctica 2026
+# Legacy modernization: 6 estrategias de migración
 
-Las 6 estrategias de migración legacy (rehost, replatform, refactor, rebuild, replace, retire) explicadas con criterios de decisión, tabla comparativa y 3 casos reales con números de factura y ROI.
+Rehost, replatform, refactor, rebuild, replace o retire: cómo elegir la estrategia para modernizar tu sistema legacy sin frenar el negocio.
 
 ## El día que 45 minutos costaron 440 millones de dólares
 

@@ -3,8 +3,12 @@
 
 export type PpcServiceKey = 'software-a-medida' | 'cto-as-a-service' | 'automatizacion-ia';
 
+// Landings orgánicas (SEO) que reutilizan el mismo componente; su copy vive en seo-landing-copy.ts
+export type SeoLandingKey = 'desarrollo-saas' | 'crm-a-medida' | 'desarrollo-mvp';
+export type LandingKey = PpcServiceKey | SeoLandingKey;
+
 export interface PpcLandingCopy {
-  key: PpcServiceKey;
+  key: LandingKey;
   metaTitle: string;
   metaDescription: string;
   h1: string;
@@ -121,9 +125,19 @@ export const ppcCopy: Record<PpcServiceKey, PpcLandingCopy> = {
           description: 'Ventas, compras, almacén y producción en un solo sistema adaptado a tu proceso.',
         },
         {
-          href: '/automatizacion-ia',
-          label: 'Automatización con IA',
-          description: 'Documentos, clasificación de entradas y tareas repetitivas dentro de tus herramientas actuales.',
+          href: '/desarrollo-saas',
+          label: 'Desarrollo SaaS a medida',
+          description: 'Plataformas por suscripción: multi-tenant, pagos, roles y panel de administración.',
+        },
+        {
+          href: '/desarrollo-mvp',
+          label: 'Desarrollo de MVP',
+          description: 'Una primera versión funcional para validar tu idea con usuarios reales.',
+        },
+        {
+          href: '/crm-a-medida',
+          label: 'CRM a medida',
+          description: 'Clientes, oportunidades y seguimiento comercial adaptados a cómo vende tu equipo.',
         },
         {
           href: '/blog/cuanto-cuesta-software-a-medida-2026',

@@ -31,7 +31,7 @@ export default function CookieConsent() {
   const locale = pathname?.startsWith('/en') || pathname?.startsWith('/blog/en') || pathname === '/services' || pathname === '/custom-erp' ? 'en' : 'es';
   const t = copy[locale];
   const privacyHref = locale === 'en' ? '/privacy-policy' : '/politica-de-privacidad';
-  const isDispatchPage = pathname === '/' || pathname === '/en' || pathname === '/diagnostico' || pathname === '/en/diagnostico' || pathname === '/servicios' || pathname === '/services' || pathname === '/erp-a-medida' || pathname === '/custom-erp' || pathname === '/software-a-medida' || pathname === '/automatizacion-ia' || pathname === '/cto-as-a-service' || !!pathname?.startsWith('/blog');
+  const isDispatchPage = pathname === '/' || pathname === '/en' || pathname === '/diagnostico' || pathname === '/en/diagnostico' || pathname === '/servicios' || pathname === '/services' || pathname === '/erp-a-medida' || pathname === '/custom-erp' || pathname === '/software-a-medida' || pathname === '/automatizacion-ia' || pathname === '/cto-as-a-service' || pathname === '/desarrollo-saas' || pathname === '/crm-a-medida' || pathname === '/desarrollo-mvp' || !!pathname?.startsWith('/blog');
 
   const [visible, setVisible] = useState(false);
 

@@ -139,6 +139,7 @@ const esGuide = {
   related: [
     { href: '/software-a-medida', title: 'Software a medida', description: 'Herramientas internas que no son un ERP: portales de clientes, gestión de pedidos o aplicaciones web para tu equipo.' },
     { href: '/servicios#apis', title: 'APIs e integraciones', description: 'Conecta el ERP con tu ecommerce, tu CRM, bancos o agencias de transporte sin copiar datos a mano.' },
+    { href: '/crm-a-medida', title: 'CRM a medida', description: 'Clientes, oportunidades y presupuestos conectados con el ERP, con las etapas de venta de tu equipo.' },
     { href: '/automatizacion-ia', title: 'Automatización e IA', description: 'Lectura de documentos, clasificación de entradas y tareas repetitivas dentro de tus herramientas, con revisión humana donde haga falta.' },
     { href: '/cto-as-a-service', title: 'Consultoría y CTO externo', description: 'Si aún no tienes claro si te conviene un ERP a medida o uno estándar, te ayudamos a decidir con criterio de negocio.' },
   ],

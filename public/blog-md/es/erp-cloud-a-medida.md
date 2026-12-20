@@ -1,12 +1,12 @@
 ---
-title: "ERP a Medida en la Nube: Ventajas y Riesgos de un ERP Custom en AWS/Azure"
+title: "ERP a medida en la nube: ventajas y riesgos"
 date: "2026-10-02"
 language: "es"
 canonical: "https://legasint.com/blog/erp-cloud-a-medida"
 tags: ["ERP a medida", "cloud", "AWS", "Azure", "infraestructura"]
 ---
 
-# ERP a Medida en la Nube: Ventajas y Riesgos de un ERP Custom en AWS/Azure
+# ERP a medida en la nube: ventajas y riesgos
 
 Análisis práctico de desplegar un ERP a medida en cloud público (AWS, Azure, GCP): costes reales, seguridad, escalabilidad y errores que debes evitar.
 

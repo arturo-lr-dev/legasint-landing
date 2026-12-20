@@ -1,20 +1,20 @@
 ---
-title: "ERP a medida vs ERP estándar: cuándo merece desarrollar custom"
+title: "ERP a medida o estándar: cuándo merece la pena"
 date: "2026-08-18"
 language: "es"
 canonical: "https://legasint.com/blog/erp-a-medida-vs-estandar-cuando-merece-desarrollar-custom"
 tags: ["ERP", "software a medida", "Odoo", "SAP", "Microsoft Dynamics", "desarrollo custom", "eficiencia operativa"]
 ---
 
-# ERP a medida vs ERP estándar: cuándo merece desarrollar custom
+# ERP a medida o estándar: cuándo merece la pena
 
-Análisis comparativo entre ERPs estándar (SAP, Odoo, Microsoft Dynamics) y desarrollos a medida: cuándo cada opción tiene sentido, costes reales, riesgos y casos de éxito.
+SAP, Odoo, Dynamics o un ERP a medida: cuándo tiene sentido cada opción para tu empresa, qué costes y riesgos valorar y cómo decidir con criterio.
 
 ## Introducción
 
 Elegir un ERP es una de las decisiones tecnológicas con mayor impacto a largo plazo para cualquier empresa. Un sistema bien implementado puede reducir costes operativos un 20-30%, eliminar silos de información y acelerar la toma de decisiones. Un sistema mal elegido, en cambio, genera frustración, workarounds en Excel y, en el peor de los casos, paraliza la operativa durante meses.
 
-En 2026, el mercado ofrece dos caminos claros: **adoptar un ERP estándar** (SAP, Odoo, Microsoft Dynamics, Sage) o **desarrollar uno a medida**. La pregunta no es cuál es mejor, sino cuál es mejor para tu empresa, en este momento, con estos recursos y esta estrategia.
+En 2026, el mercado ofrece dos caminos claros: **adoptar un ERP estándar** (SAP, Odoo, Microsoft Dynamics, Sage) o **[desarrollar uno a medida](/erp-a-medida)**. La pregunta no es cuál es mejor, sino cuál es mejor para tu empresa, en este momento, con estos recursos y esta estrategia.
 
 En este artículo analizamos ambas opciones con datos reales, casos prácticos y un framework de decisión que hemos validado con más de 50 implementaciones.
 

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import slugMap from '@/data/slug-map.json';
+import { decodeTagParam, encodeTagSegment } from '@/lib/tags';
 import { GA_EVENTS, trackEvent } from '@/lib/analytics';
 
 const menuVariants = {
@@ -87,7 +88,7 @@ export const Header: React.FC = () => {
     pathname === '/privacy-policy' ||
     !!pathname?.startsWith('/blog/en');
   const isBlogPage = !!pathname?.startsWith('/blog');
-  const isPpcPage = pathname === '/software-a-medida' || pathname === '/automatizacion-ia' || pathname === '/cto-as-a-service';
+  const isPpcPage = pathname === '/software-a-medida' || pathname === '/automatizacion-ia' || pathname === '/cto-as-a-service' || pathname === '/desarrollo-saas' || pathname === '/crm-a-medida' || pathname === '/desarrollo-mvp';
   const isHome = pathname === '/' || pathname === '/en' || pathname === '/diagnostico' || pathname === '/en/diagnostico' || pathname === '/servicios' || pathname === '/services' || pathname === '/erp-a-medida' || pathname === '/custom-erp' || isPpcPage || isBlogPage;
 
   const homeHref = isEnglish ? '/en' : '/';
@@ -139,13 +140,14 @@ export const Header: React.FC = () => {
 
     const tagMatch = path.match(/^\/blog\/(en\/)?tag\/([^/]+)$/);
     if (tagMatch) {
-      const tag = decodeURIComponent(tagMatch[2]).toLowerCase();
+      const tag = decodeTagParam(tagMatch[2]);
       const exists = targetLocale === 'en'
         ? (slugMap.tagsEn as string[]).includes(tag)
         : (slugMap.tagsEs as string[]).includes(tag);
       if (exists) {
-        const encoded = encodeURIComponent(tag);
-        return targetLocale === 'en' ? `/blog/en/${encoded}` : `/blog/${encoded}`;
+        const encoded = encodeTagSegment(tag);
+        // Antes faltaba "/tag/": generaba /blog/en/{tag} y Search Console acumulaba 404.
+        return targetLocale === 'en' ? `/blog/en/tag/${encoded}` : `/blog/tag/${encoded}`;
       }
       return targetLocale === 'en' ? '/blog/en' : '/blog';
     }

@@ -1,14 +1,14 @@
 ---
-title: "Firma electrónica cualificada: cuándo es obligatoria y cuándo no"
+title: "Firma electrónica cualificada: ¿es obligatoria?"
 date: "2026-06-21"
 language: "es"
 canonical: "https://legasint.com/blog/firma-electronica-cualificada-obligatoria"
 tags: ["firma electrónica", "eIDAS", "cualificada", "validez legal", "digital"]
 ---
 
-# Firma electrónica cualificada: cuándo es obligatoria y cuándo no
+# Firma electrónica cualificada: ¿es obligatoria?
 
-Guía práctica sobre los tipos de firma electrónica y su validez legal según eIDAS y normativa española
+Tipos de firma electrónica según eIDAS y la normativa española, su validez legal y cuándo es obligatoria la firma electrónica cualificada.
 
 ## Introducción
 
