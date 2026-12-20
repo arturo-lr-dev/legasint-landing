@@ -29,6 +29,13 @@ const serviceIcons = [
 export default function ServicesSection({ locale = 'es' }: { locale?: Locale }) {
   const copy = homeCopy[locale].services;
   const servicesHref = locale === 'en' ? '/services' : '/servicios';
+  const dedicatedPages: Record<string, string> = {
+    software: '/software-a-medida',
+    ia: '/automatizacion-ia',
+    consultoria: '/cto-as-a-service',
+  };
+  const getServiceHref = (id: string) =>
+    locale === 'es' && dedicatedPages[id] ? dedicatedPages[id] : `${servicesHref}#${id}`;
   const motionEnabled = useMotionEnabled();
 
   return (
@@ -50,7 +57,7 @@ export default function ServicesSection({ locale = 'es' }: { locale?: Locale }) 
             {copy.items.map((item, index) => (
               <MotionServiceLink
                 key={item.id}
-                href={`${servicesHref}#${item.id}`}
+                href={getServiceHref(item.id)}
                 onClick={() => trackEvent('service_click', { event_category: 'navigation', event_label: `home_${item.id}` })}
                 className="dispatch-service"
                 variants={dispatchStaggerItem}
@@ -81,7 +88,7 @@ export default function ServicesSection({ locale = 'es' }: { locale?: Locale }) 
             {copy.items.map((item, index) => (
               <Link
                 key={item.id}
-                href={`${servicesHref}#${item.id}`}
+                href={getServiceHref(item.id)}
                 onClick={() => trackEvent('service_click', { event_category: 'navigation', event_label: `home_${item.id}` })}
                 className="dispatch-service"
               >
