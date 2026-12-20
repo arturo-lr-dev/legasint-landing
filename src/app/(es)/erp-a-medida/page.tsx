@@ -2,11 +2,12 @@ import { Metadata } from 'next';
 import ErpAMedidaContent from './ErpAMedidaContent';
 
 export const metadata: Metadata = {
-  title: 'ERP a medida para empresas',
+  title: 'Software ERP a medida para pymes: precio cerrado',
   description:
-    'Desarrollamos ERP a medida para pymes y empresas que necesitan más que un software estándar. Módulos de ventas, compras, almacén, producción, RRHH y finanzas integrados.',
+    'ERP a medida para pymes que gestionan pedidos, almacén o producción en Excel. Alcance y precio cerrado antes de empezar. Diagnóstico gratuito.',
   keywords: [
     'ERP a medida',
+    'software ERP a medida',
     'software ERP personalizado',
     'desarrollo ERP',
     'ERP para pymes',
@@ -23,23 +24,28 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'ERP a medida para empresas',
+    title: 'Software ERP a medida para pymes: precio cerrado',
     description:
-      'Software de gestión empresarial desarrollado específicamente para tus procesos. Ventas, compras, almacén, producción, RRHH y finanzas en un solo sistema.',
+      'ERP a medida para pymes que gestionan pedidos, almacén o producción en Excel. Alcance y precio cerrado antes de empezar. Diagnóstico gratuito.',
     url: 'https://legasint.com/erp-a-medida',
     locale: 'es_ES',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ERP a medida para empresas',
+    title: 'Software ERP a medida para pymes: precio cerrado',
     description:
-      'Software de gestión empresarial desarrollado específicamente para tus procesos.',
+      'ERP a medida para pymes que gestionan pedidos, almacén o producción en Excel. Alcance y precio cerrado antes de empezar. Diagnóstico gratuito.',
   },
 };
 
 export default function ErpAMedidaPage() {
   const faqItems = [
+    {
+      question: '¿Qué es un ERP a medida?',
+      answer:
+        'Es un software de gestión diseñado a partir del proceso de tu empresa, no un producto genérico que adaptas como puedes. Reúne ventas, compras, almacén, producción y finanzas con las pantallas, los campos y las reglas que usa tu equipo.',
+    },
     {
       question: '¿Cuánto cuesta un ERP a medida?',
       answer:
@@ -69,6 +75,11 @@ export default function ErpAMedidaPage() {
       question: '¿Es mejor un ERP a medida o uno estándar como SAP u Odoo?',
       answer:
         'Si tus procesos son estándar y no necesitas personalización, un ERP SaaS puede ser más barato. Pero si tienes procesos únicos, necesitas integraciones complejas o quieres escalar sin depender de licencias, el ERP a medida suele ser más rentable a medio plazo.',
+    },
+    {
+      question: '¿Puedo mejorar mi ERP actual en lugar de cambiarlo?',
+      answer:
+        'Muchas veces, sí. Si el problema es que tu ERP no comparte datos con el ecommerce, el CRM o las hojas de cálculo, puede bastar con integrarlos. En el diagnóstico gratuito de 30 minutos revisamos tu caso y te decimos qué opción tiene sentido.',
     },
   ];
 
