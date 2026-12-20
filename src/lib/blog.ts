@@ -5,6 +5,8 @@ import { MDXRemoteSerializeResult } from 'next-mdx-remote';
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Título corto para <title> cuando `title` supera los 70 caracteres. */
+  seoTitle?: string;
   date: string;
   description: string;
   tags: string[];
@@ -20,6 +22,8 @@ export interface BlogPost {
 export interface BlogPostMeta {
   slug: string;
   title: string;
+  /** Título corto para <title> cuando `title` supera los 70 caracteres. */
+  seoTitle?: string;
   date: string;
   description: string;
   tags: string[];
@@ -80,6 +84,18 @@ export function getPostSlugs(locale: string = 'es'): string[] {
   return getLocaleIndex(locale).allPosts.map((post) => post.slug);
 }
 
+const MAX_TITLE = 70;
+const BRAND_SUFFIX = ' | Legasint';
+
+/**
+ * `<title>` de un post: con la marca si cabe en 70 caracteres, sin ella si no,
+ * y `seoTitle` cuando el título del H1 es demasiado largo para el buscador.
+ */
+export function getPostMetaTitle(post: Pick<BlogPostMeta, 'title' | 'seoTitle'>): string | { absolute: string } {
+  const title = post.title.length > MAX_TITLE && post.seoTitle ? post.seoTitle : post.title;
+  return title.length + BRAND_SUFFIX.length <= MAX_TITLE ? title : { absolute: title };
+}
+
 export function getPostBySlug(slug: string, locale: string = 'es'): BlogPost | null {
   return getLocaleIndex(locale).posts[slug] ?? null;
 }
@@ -129,6 +145,7 @@ export function getPostsByTag(tag: string, locale: string = 'es'): BlogPostMeta[
     .map((post) => ({
       slug: post.slug,
       title: post.title,
+      seoTitle: post.seoTitle,
       date: post.date,
       description: post.description,
       tags: post.tags,

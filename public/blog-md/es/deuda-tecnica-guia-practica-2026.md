@@ -10,8 +10,6 @@ tags: ["deuda-tecnica", "refactoring", "gestion-tecnica", "software-a-medida"]
 
 Descubre cómo gestionar la deuda técnica sin frenar tu negocio: métricas claras, estrategia de pago continuo y casos reales con resultados cuantificados.
 
-# Deuda Técnica: Cómo Pagarla Sin Parar el Negocio
-
 Un estudio de Stripe de 2022 arrojó una cifra incómoda: **el desarrollador medio pierde el 42 % de su tiempo semanal trabajando alrededor de la deuda técnica**. No es tiempo "perdido" en el sentido de holgazanería. Es tiempo invertido en entender código confuso, repetir tests que fallan sin motivo claro o arreglar bugs que aparecen donde nadie los esperaba.
 
 Para un CEO o CTO, eso se traduce en algo muy tangible. **Si tu equipo de desarrollo cobra 300.000 € al año, más de 125.000 € se van en mantener un sistema que, en teoría, ya debería funcionar.** Y el problema no es el equipo. Es que el software envejece como cualquier activo físico: si no se cuida, empieza a costar más de lo que produce.

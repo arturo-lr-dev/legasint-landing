@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getPostBySlug, getPostSlugs, getAdjacentPosts, getRelatedPosts, extractHeadings } from '@/lib/blog';
+import { getPostBySlug, getPostMetaTitle, getPostSlugs, getAdjacentPosts, getRelatedPosts, extractHeadings } from '@/lib/blog';
 import { getAlternateSlug } from '@/lib/slug-mapping';
 import { BlogPostView } from '@/components/blog';
 import MDXContent from '@/components/blog/MDXContent';
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const alternateEsSlug = getAlternateSlug(slug, 'en');
 
   return {
-    title: post.title,
+    title: getPostMetaTitle(post),
     description: post.description,
     alternates: {
       canonical: canonicalUrl,
