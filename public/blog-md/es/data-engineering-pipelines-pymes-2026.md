@@ -10,8 +10,6 @@ tags: ["data-engineering", "pipelines", "datos", "pymes"]
 
 El data engineering para pymes convierte datos dispersos en decisiones fiables: cierra tu mes en 1 día, reduce errores y anticipa problemas antes de que ocurran.
 
-# Data Engineering para Pymes: De Excel Caótico a Pipelines de Datos Fiables en 6 Semanas
-
 Según el estudio de IBM sobre calidad de datos, las organizaciones pierden una media de **12,9 millones de dólares al año** por decisiones tomadas sobre información incorrecta, incompleta o desactualizada. En una pyme española, ese coste no llega como una factura: se esconde en **cierres mensuales eternos**, pedidos duplicados y reuniones donde cada departamento defiende su versión de la verdad.
 
 Si en tu empresa todavía se comparten Excel por correo, si el cierre de mes depende de quién esté de vacaciones o si has discutido en junta porque "cada uno saca un número distinto del mismo dato", este artículo es para ti. No necesitas un equipo de científicos de datos ni infraestructura de gran empresa. Solo un enfoque práctico, una arquitectura ligera y seis semanas bien enfocadas.

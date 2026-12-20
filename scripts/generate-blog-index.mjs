@@ -44,6 +44,7 @@ async function buildLocale(locale) {
     const meta = {
       slug,
       title: data.title || '',
+      seoTitle: data.seoTitle,
       date: data.date || '',
       description: data.description || '',
       tags: data.tags || [],

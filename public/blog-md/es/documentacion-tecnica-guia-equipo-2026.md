@@ -10,8 +10,6 @@ tags: ["documentacion-tecnica", "adr", "apis", "gestion-tecnica", "software-a-me
 
 Guía práctica para documentar código sin frenar el desarrollo: documentación interna, APIs y ADRs con casos reales, ahorro de horas y retorno medible.
 
-# Cómo Documentar el Código: La Guía Que Tu Equipo Necesita
-
 En 2024, un operador logístico perdió a su desarrollador senior justo después del cierre fiscal. Era la única persona que entendía el módulo de facturación: qué reglas aplicaba en cada país, por qué ciertos clientes tenían descuentos que no aparecían en ningún panel, qué hacía exactamente esa función de 900 líneas.
 
 Cuando llegó el cambio de IVA, el sustituto tardó 11 días en completar un ajuste que antes se resolvía en 2. El coste saltó de 1.500 € a 8.000 €. Nadie cometió un error grave. El conocimiento se había marchado con la persona que lo llevaba en la cabeza.

@@ -12,7 +12,7 @@ const copy = {
     title: 'Usamos cookies para mejorar tu experiencia',
     description:
       'Utilizamos cookies propias y de terceros (Google Analytics, Google Ads) para analizar el tráfico y medir el rendimiento de nuestras campañas. Puedes aceptar o rechazar su uso.',
-    moreInfo: 'Más información',
+    moreInfo: 'Política de privacidad y cookies',
     deny: 'Rechazar',
     accept: 'Aceptar cookies',
   },
@@ -20,7 +20,7 @@ const copy = {
     title: 'We use cookies to improve your experience',
     description:
       'We use our own and third-party cookies (Google Analytics, Google Ads) to analyse traffic and measure the performance of our campaigns. You can accept or reject their use.',
-    moreInfo: 'More information',
+    moreInfo: 'Privacy and cookie policy',
     deny: 'Reject',
     accept: 'Accept cookies',
   },
