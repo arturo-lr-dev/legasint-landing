@@ -1882,6 +1882,17 @@ html.lenis body {
   }
 }
 
+/* Solo desplazamiento: el H1 y el subtítulo son el LCP y deben pintarse visibles
+   desde el primer fotograma (un fade desde opacity 0 retrasa el LCP). */
+@keyframes dispatch-hero-lift {
+  from {
+    transform: translateY(26px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
 @keyframes dispatch-hero-fall {
   from {
     opacity: 0;
@@ -1898,11 +1909,11 @@ html.lenis body {
 }
 
 .dispatch-hero--machine .dispatch-machine-hero__copy > .dispatch-display {
-  animation: dispatch-hero-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards;
+  animation: dispatch-hero-lift 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards;
 }
 
 .dispatch-hero--machine .dispatch-machine-hero__copy > p {
-  animation: dispatch-hero-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards;
+  animation: dispatch-hero-lift 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards;
 }
 
 .dispatch-hero--machine .dispatch-machine-hero__actions {

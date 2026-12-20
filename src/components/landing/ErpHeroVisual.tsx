@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useInView } from 'framer-motion';
-import { getGpuTier, type GpuTier } from '@/lib/device';
+import { getGpuTier, whenPageIdle, type GpuTier } from '@/lib/device';
 import type { Locale } from '@/i18n/home-copy';
 
 const NetworkScene = dynamic(() => import('./ErpNetworkScene'), { ssr: false, loading: () => null });
@@ -19,9 +19,7 @@ export default function ErpHeroVisual({ locale }: { locale: Locale }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const inView = useInView(rootRef, { margin: '160px' });
 
-  useEffect(() => {
-    setGpuTier(getGpuTier());
-  }, []);
+  useEffect(() => whenPageIdle(() => setGpuTier(getGpuTier())), []);
 
   return (
     <div ref={rootRef} className="dispatch-erp-network">

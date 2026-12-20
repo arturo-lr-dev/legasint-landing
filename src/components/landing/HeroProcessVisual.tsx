@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useInView } from 'framer-motion';
-import { getGpuTier, type GpuTier } from '@/lib/device';
+import { getGpuTier, whenPageIdle, type GpuTier } from '@/lib/device';
 import type { HomeCopy, Locale } from '@/i18n/home-copy';
 
 const MachineScene = dynamic(() => import('./HeroNucleusScene'), { ssr: false, loading: () => null });
@@ -64,14 +64,14 @@ export default function HeroProcessVisual({ visual, locale, initialProcess = 0 }
   const copy = processCopy[locale];
   const current = copy.processes[activeProcess];
 
-  useEffect(() => {
+  useEffect(() => whenPageIdle(() => {
     const tier = getGpuTier();
     setGpuTier(tier);
     if (tier === 'off') {
       setStep(3);
       setAutoPlay(false);
     }
-  }, []);
+  }), []);
 
   useEffect(() => {
     if (!autoPlay || gpuTier === 'off' || !inView || step >= 3) return;
