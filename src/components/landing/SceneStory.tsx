@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { motion, useScroll, useTransform, type MotionStyle, type MotionValue } from 'framer-motion';
 import type { Locale } from '@/i18n/home-copy';
 import { sceneSrc, scenes, type SceneId } from '@/data/scenes';
 import { useMotionEnabled } from './motion';
@@ -53,13 +53,16 @@ function StoryStep({ step, index, total, progress }: { step: Step; index: number
 /**
  * Narrativa fijada (sticky) con scrubbing: la escena se recorre con el scroll
  * de izquierda (caos) a derecha (orden) mientras cambian los pasos.
- * Con movimiento reducido se muestra como banda estática con los tres pasos en lista.
+ * La altura (340svh) y el sticky se reservan en CSS con prefers-reduced-motion: no-preference,
+ * para que la página no cambie de altura al hidratar. Con movimiento reducido se muestra
+ * como banda estática con los tres pasos en columnas.
  */
 export default function SceneStory({ id, locale }: { id: SceneId; locale: Locale }) {
   const enabled = useMotionEnabled();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  const objectPosition = useTransform(scrollYProgress, [0, 1], ['12% 50%', '88% 50%']);
+  // Paneo con transform (no repinta): --pan va de 0 (caos, izquierda) a 1 (orden, derecha)
+  const pan = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const scale = useTransform(scrollYProgress, [0, 1], [1.12, 1]);
   const bar = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const scene = scenes[id];
@@ -69,22 +72,15 @@ export default function SceneStory({ id, locale }: { id: SceneId; locale: Locale
     <section
       ref={ref}
       className={`dispatch-scene-story${enabled ? ' is-animated' : ''}`}
-      style={enabled ? { height: `${copy.steps.length * 100 + 40}svh` } : undefined}
       aria-label={copy.aria}
     >
       <div className="dispatch-scene-story__sticky">
-        <motion.div className="dispatch-scene-story__media" style={enabled ? { scale } : undefined} aria-hidden="true">
-          <picture>
-            <motion.img
-              src={sceneSrc(id, 'wide')}
-              width={scene.width}
-              height={scene.height}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              style={enabled ? { objectPosition } : { objectPosition: scene.focus }}
-            />
-          </picture>
+        <motion.div
+          className="dispatch-scene-story__media"
+          style={enabled ? ({ scale, '--pan': pan } as unknown as MotionStyle) : undefined}
+          aria-hidden="true"
+        >
+          <img src={sceneSrc(id, 'wide')} width={scene.width} height={scene.height} alt="" loading="lazy" decoding="async" />
         </motion.div>
         <div className="dispatch-container dispatch-scene-story__copy">
           <ol>
