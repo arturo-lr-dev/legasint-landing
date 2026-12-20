@@ -113,3 +113,11 @@ export function getServiceLinks(post: { title: string; tags: string[]; locale: s
   const service = byTitle?.link ?? byTags?.link ?? fallback;
   return [service, isEs ? ES_DIAGNOSTIC : EN_DIAGNOSTIC];
 }
+
+/** Landings de especialidad (solo ES) enlazadas desde la home y /servicios. */
+export const SPECIALTY_LINKS_ES: { href: string; label: string }[] = [
+  { href: '/erp-a-medida', label: 'ERP a medida' },
+  { href: '/crm-a-medida', label: 'CRM a medida' },
+  { href: '/desarrollo-saas', label: 'Desarrollo SaaS' },
+  { href: '/desarrollo-mvp', label: 'Desarrollo de MVP' },
+];

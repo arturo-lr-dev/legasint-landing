@@ -18,9 +18,11 @@ const menuVariants = {
 export const Header: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const pathname = usePathname();
   const menuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const servicesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -31,7 +33,33 @@ export const Header: React.FC = () => {
 
   useEffect(() => {
     setMenuOpen(false);
+    setServicesOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!servicesOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!servicesRef.current?.contains(event.target as Node)) setServicesOpen(false);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setServicesOpen(false);
+      servicesRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
+    };
+    const handleFocusIn = (event: FocusEvent) => {
+      if (!servicesRef.current?.contains(event.target as Node)) setServicesOpen(false);
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('focusin', handleFocusIn);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('focusin', handleFocusIn);
+    };
+  }, [servicesOpen]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -102,6 +130,21 @@ export const Header: React.FC = () => {
     { href: erpHref, label: isEnglish ? 'Custom ERP' : 'ERP a medida', active: pathname === erpHref },
     { href: blogHref, label: 'Blog', active: isBlogPage },
   ];
+
+  // Submenú de servicios (solo ES: las landings de servicio no tienen versión EN).
+  // Se renderiza siempre en el HTML para que los buscadores sigan los enlaces.
+  const serviceMenuLinks = isEnglish
+    ? []
+    : [
+        { href: '/servicios', label: 'Todos los servicios' },
+        { href: '/software-a-medida', label: 'Software a medida' },
+        { href: '/erp-a-medida', label: 'ERP a medida' },
+        { href: '/crm-a-medida', label: 'CRM a medida' },
+        { href: '/desarrollo-saas', label: 'Desarrollo SaaS' },
+        { href: '/desarrollo-mvp', label: 'Desarrollo de MVP' },
+        { href: '/automatizacion-ia', label: 'Automatización e IA' },
+        { href: '/cto-as-a-service', label: 'CTO as a Service' },
+      ];
 
   const diagnosticHref = isEnglish ? '/en/diagnostico' : '/diagnostico';
   const diagnosticLabel = isEnglish ? 'Free assessment' : 'Diagnóstico gratuito';
@@ -193,6 +236,24 @@ export const Header: React.FC = () => {
                     >
                       {link.label}
                     </Link>
+                    {link.href === servicesHref && serviceMenuLinks.length > 0 && (
+                      <ul className="-mt-1 grid grid-cols-2 gap-x-4 gap-y-1 pb-4" aria-label="Páginas de servicio">
+                        {serviceMenuLinks.slice(1).map((item) => (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              onClick={() => setMenuOpen(false)}
+                              aria-current={pathname === item.href ? 'page' : undefined}
+                              className={`block rounded-sm py-1.5 text-sm transition-colors ${focusRing} ${
+                                pathname === item.href ? 'text-brand-blue' : 'text-brand-body hover:text-white'
+                              }`}
+                            >
+                              {item.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -254,18 +315,59 @@ export const Header: React.FC = () => {
           </Link>
 
           <div className="hidden items-center gap-4 md:flex lg:gap-6">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={link.active ? 'page' : undefined}
-                className={`whitespace-nowrap rounded-sm text-sm font-medium transition-colors ${focusRing} ${
-                  link.active ? 'text-white' : 'text-brand-body hover:text-white'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) =>
+              link.href === servicesHref && serviceMenuLinks.length > 0 ? (
+                <div key={link.href} ref={servicesRef} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setServicesOpen((open) => !open)}
+                    aria-expanded={servicesOpen}
+                    aria-controls="services-menu"
+                    className={`inline-flex items-center gap-1 whitespace-nowrap rounded-sm text-sm font-medium transition-colors ${focusRing} ${
+                      link.active || servicesOpen ? 'text-white' : 'text-brand-body hover:text-white'
+                    }`}
+                  >
+                    {link.label}
+                    <svg className={`h-3.5 w-3.5 transition-transform duration-150 motion-reduce:transition-none ${servicesOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+                  <div
+                    id="services-menu"
+                    hidden={!servicesOpen}
+                    className="absolute left-1/2 top-full z-50 mt-3 w-64 -translate-x-1/2 rounded-xl border border-white/10 bg-brand-canvas/95 p-2 shadow-2xl backdrop-blur-lg"
+                  >
+                    <ul>
+                      {serviceMenuLinks.map((item, index) => (
+                        <li key={item.href} className={index === 0 ? 'mb-1 border-b border-white/10 pb-1' : undefined}>
+                          <Link
+                            href={item.href}
+                            onClick={() => setServicesOpen(false)}
+                            aria-current={pathname === item.href ? 'page' : undefined}
+                            className={`block rounded-lg px-3 py-2 text-sm transition-colors ${focusRing} ${
+                              pathname === item.href ? 'bg-white/10 text-white' : 'text-brand-body hover:bg-white/[0.06] hover:text-white'
+                            }`}
+                          >
+                            {item.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={link.active ? 'page' : undefined}
+                  className={`whitespace-nowrap rounded-sm text-sm font-medium transition-colors ${focusRing} ${
+                    link.active ? 'text-white' : 'text-brand-body hover:text-white'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ),
+            )}
 
             <div className="ml-2 flex items-center gap-1 border-l border-white/20 pl-2 lg:ml-4 lg:gap-2 lg:pl-4" role="group" aria-label={isEnglish ? 'Language' : 'Idioma'}>
               <Link

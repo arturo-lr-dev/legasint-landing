@@ -997,6 +997,50 @@ html.lenis body {
   margin-top: 22px;
 }
 
+.dispatch-services__specialties {
+  display: flex;
+  margin-top: 28px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.dispatch-services__specialties h3 {
+  color: var(--dispatch-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dispatch-services__specialties ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dispatch-services__specialties a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 9px 16px;
+  border: 1px solid rgb(17 24 49 / 35%);
+  color: var(--dispatch-ink);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
+}
+
+.dispatch-services__specialties a:hover {
+  border-color: var(--dispatch-ink);
+  background: rgb(17 24 49 / 6%);
+}
+
+.dispatch-services__specialties a:focus-visible {
+  outline: 2px solid var(--dispatch-ink);
+  outline-offset: 2px;
+}
+
 .dispatch-process {
   background: var(--dispatch-orange);
   color: var(--dispatch-orange-ink);

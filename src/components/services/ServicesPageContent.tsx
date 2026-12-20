@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { SPECIALTY_LINKS_ES } from '@/lib/service-links';
 import ContactForm from '@/components/ContactForm';
 import FaqSection from '@/components/landing/FaqSection';
 import ProcessSection from '@/components/landing/ProcessSection';
@@ -125,6 +126,17 @@ export default function ServicesPageContent({ locale = 'es' }: { locale?: Locale
                     <Link href={`${homeHref}#caso-${service.relatedCase.toLowerCase().replace(/\s+/g, '-')}`}>
                       {service.relatedCase}
                     </Link>
+                  </p>
+                )}
+                {locale === 'es' && service.id === 'software' && (
+                  <p className="dispatch-service-detail__related">
+                    Especialidades:{' '}
+                    {SPECIALTY_LINKS_ES.map((link, index) => (
+                      <span key={link.href}>
+                        {index > 0 && ' · '}
+                        <Link href={link.href} onClick={() => trackService(service.id, link.href)}>{link.label}</Link>
+                      </span>
+                    ))}
                   </p>
                 )}
                 <Link href={href} onClick={() => trackService(service.id, href)} className="dispatch-text-link">
