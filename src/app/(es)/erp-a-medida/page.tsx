@@ -49,17 +49,17 @@ export default function ErpAMedidaPage() {
     {
       question: '¿Cuánto cuesta un ERP a medida?',
       answer:
-        'Depende del número de módulos e integraciones. Proyectos típicos van desde 15.000 € para un ERP básico de 3-4 módulos hasta 60.000 € o más para sistemas complejos con producción y multi-almacén. Tras la primera sesión te damos presupuesto cerrado.',
+        'Depende de los módulos, las integraciones y los datos que haya que migrar. No hay tarifa única porque cada proceso es distinto: después del diagnóstico gratuito de 30 minutos te damos una propuesta con alcance, plazos y precio cerrado antes de empezar.',
     },
     {
       question: '¿Cuánto tiempo tarda en estar listo?',
       answer:
-        'Un MVP funcional suele estar listo en 3-4 meses. Un ERP completo con todos los módulos puede llevar 6-12 meses, pero entregamos valor desde el primer mes con módulos funcionales.',
+        'Una primera versión que ya se puede usar suele estar lista en 3-4 meses. Un ERP completo con todos los módulos puede llevar 6-12 meses, pero trabajamos por sprints y entregamos módulos que funcionan desde el primer mes.',
     },
     {
       question: '¿Migráis datos de nuestro sistema actual?',
       answer:
-        'Sí. Migramos datos desde Excel, Access, ERPs legacy (Sage, SAP Business One, Navision, Odoo...) o cualquier base de datos. Limpiamos, transformamos y validamos la información antes de la migración.',
+        'Sí. Migramos datos desde Excel, Access, ERP antiguos (Sage, SAP Business One, Navision, Odoo...) o cualquier base de datos. Limpiamos, transformamos y validamos la información antes de la migración.',
     },
     {
       question: '¿Se integra con otras herramientas?',
