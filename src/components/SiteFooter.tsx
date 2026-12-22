@@ -9,6 +9,7 @@ const copy = {
     navLabel: 'Información legal',
     links: [
       { href: '/aviso-legal', label: 'Aviso legal y condiciones de uso' },
+      { href: '/terminos-del-servicio', label: 'Términos del servicio' },
       { href: '/politica-de-privacidad', label: 'Política de privacidad y cookies' },
     ],
   },
@@ -16,6 +17,7 @@ const copy = {
     navLabel: 'Legal information',
     links: [
       { href: '/legal-notice', label: 'Legal notice and terms of use' },
+      { href: '/terms-of-service', label: 'Terms of service' },
       { href: '/privacy-policy', label: 'Privacy and cookie policy' },
     ],
   },
