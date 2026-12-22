@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { legalEntity } from '@/data/legal';
 
 export const metadata: Metadata = {
   title: 'Política de privacidad',
@@ -32,7 +33,9 @@ export default function PoliticaPrivacidadPage() {
         <section className="mb-8">
           <h2 className="text-xl font-bold mb-3">1. Responsable del tratamiento</h2>
           <p className="text-blue-100 leading-relaxed">
-            <strong>Responsable:</strong> Legasint — Desarrollo de software a medida<br />
+            <strong>Responsable:</strong> {legalEntity.name} (Sociedad Unipersonal)<br />
+            <strong>NIF:</strong> {legalEntity.taxId}<br />
+            <strong>Domicilio:</strong> {legalEntity.address}<br />
             <strong>Email de contacto:</strong> arturo@legasint.com<br />
             <strong>Web:</strong> https://legasint.com
           </p>

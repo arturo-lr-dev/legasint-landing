@@ -114,6 +114,8 @@ export const Header: React.FC = () => {
     pathname === '/custom-erp' ||
     pathname === '/services' ||
     pathname === '/privacy-policy' ||
+    pathname === '/legal-notice' ||
+    pathname === '/terms-of-service' ||
     !!pathname?.startsWith('/blog/en');
   const isBlogPage = !!pathname?.startsWith('/blog');
   const isPpcPage = pathname === '/software-a-medida' || pathname === '/automatizacion-ia' || pathname === '/cto-as-a-service' || pathname === '/desarrollo-saas' || pathname === '/crm-a-medida' || pathname === '/desarrollo-mvp';
@@ -169,6 +171,12 @@ export const Header: React.FC = () => {
       return targetLocale === 'en' ? '/custom-erp' : '/erp-a-medida';
     if (path === '/contacto' || path === '/contact')
       return targetLocale === 'en' ? '/contact' : '/contacto';
+    if (path === '/aviso-legal' || path === '/legal-notice')
+      return targetLocale === 'en' ? '/legal-notice' : '/aviso-legal';
+    if (path === '/terminos-del-servicio' || path === '/terms-of-service')
+      return targetLocale === 'en' ? '/terms-of-service' : '/terminos-del-servicio';
+    if (path === '/politica-de-privacidad' || path === '/privacy-policy')
+      return targetLocale === 'en' ? '/privacy-policy' : '/politica-de-privacidad';
     if (path === '/blog' || path === '/blog/en')
       return targetLocale === 'en' ? '/blog/en' : '/blog';
 
