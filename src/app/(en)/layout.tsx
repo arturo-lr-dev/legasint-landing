@@ -98,7 +98,7 @@ export default function RootLayoutEn({
         <OrganizationJsonLd />
         <WebSiteJsonLd />
       </head>
-      <RootShell>{children}</RootShell>
+      <RootShell locale="en">{children}</RootShell>
     </html>
   );
 }

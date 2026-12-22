@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { legalEntity } from '@/data/legal';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -32,7 +33,9 @@ export default function PrivacyPolicyPage() {
         <section className="mb-8">
           <h2 className="text-xl font-bold mb-3">1. Data controller</h2>
           <p className="text-blue-100 leading-relaxed">
-            <strong>Controller:</strong> Legasint — Custom software development<br />
+            <strong>Controller:</strong> {legalEntity.name} (Sociedad Unipersonal)<br />
+            <strong>Tax ID (NIF):</strong> {legalEntity.taxId}<br />
+            <strong>Address:</strong> {legalEntity.address}, Spain<br />
             <strong>Contact email:</strong> arturo@legasint.com<br />
             <strong>Website:</strong> https://legasint.com
           </p>
