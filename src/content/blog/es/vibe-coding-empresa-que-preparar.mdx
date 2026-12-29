@@ -1,0 +1,99 @@
+---
+title: "Vibe coding en la empresa: qué dejar preparado antes de que tu equipo cree sus propias herramientas"
+date: 2026-12-29T07:00:03Z
+description: "Tu equipo ya crea herramientas con IA. Qué dejar listo antes: dónde se guardan los datos, accesos, revisión, RGPD y AI Act, y quién las mantiene."
+tags: ["vibe coding", "inteligencia artificial", "CTO externo"]
+image: "/blog-images/es-vibe-coding-empresa-que-preparar.png"
+translationKey: "vibe-coding-empresa-que-preparar"
+---
+
+# Vibe coding en la empresa: qué dejar preparado antes de que tu equipo cree sus propias herramientas
+
+El vibe coding es crear una aplicación describiéndole a una IA lo que quieres, en lenguaje normal, sin escribir el código a mano. En una empresa puede ahorrar mucho trabajo, pero solo si antes decides cuatro cosas: dónde se guardan los datos, qué accesos tiene cada herramienta, quién la revisa antes de usarla con datos reales y quién la mantiene. Aquí te contamos cómo dejarlo listo sin frenar a tu equipo.
+
+## El problema de partida: herramientas que nacen sueltas
+
+Seguramente ya está pasando en tu empresa, aunque nadie lo haya llamado vibe coding:
+
+- Alguien de almacén se ha hecho una pequeña app para apuntar las incidencias de las entregas.
+- El responsable comercial tiene una página que le calcula los descuentos de cada cliente.
+- Una persona de administración ha montado un formulario que guarda los pedidos en una hoja de cálculo compartida.
+
+Cada una resuelve un problema real, y eso está bien. El problema llega después:
+
+- **Datos de clientes en sitios que nadie controla:** una cuenta gratuita, un servicio en la nube que nadie dio de alta o el portátil de una persona.
+- **Accesos sin revisar:** la app usa la contraseña del ERP de quien la hizo o tiene un enlace público que cualquiera puede abrir.
+- **Nadie sabe mantenerla:** cuando la persona que la creó se va de vacaciones, o de la empresa, la herramienta se queda como está y nadie se atreve a tocarla.
+
+Es lo mismo que pasó con las hojas de cálculo «final_v3», pero más rápido. Por eso merece la pena preparar el terreno antes.
+
+## Qué puedes hacer con vibe coding (y qué no)
+
+Funciona muy bien para:
+
+- Prototipos para enseñar una idea antes de encargarla.
+- Herramientas internas pequeñas: un formulario, un panel de consulta, un cálculo que hoy se hace a mano.
+- Automatizar una tarea concreta que solo afecta a tu equipo.
+
+Conviene no usarlo, o no sin una revisión técnica, para:
+
+- Lo que toca datos personales de clientes o empleados.
+- Lo que escribe en el ERP, en la facturación o en el almacén.
+- Lo que van a usar clientes o proveedores desde fuera.
+
+La IA construye rápido. Decidir qué puede salir de un prototipo y qué no sigue siendo cosa de criterio.
+
+## Lista de comprobación antes de empezar
+
+### 1. Dónde se guardan los datos
+
+Decide un sitio común para todo lo que creen las personas del equipo: una base de datos o un espacio en la nube de la empresa, con copias de seguridad. Nada de cuentas personales ni de servicios gratuitos dados de alta con el correo de cada uno.
+
+Regla sencilla: **si la herramienta guarda datos, los guarda donde la empresa puede verlos, copiarlos y borrarlos.**
+
+### 2. Qué accesos tiene cada herramienta
+
+Cada herramienta debería tener su propio usuario, con los permisos justos. Si solo tiene que leer pedidos, que no pueda modificarlos. Y nunca con la contraseña personal de quien la creó.
+
+Ten una lista sencilla con qué herramientas existen, a qué sistemas se conectan y quién es responsable de cada una. Con eso ya sabes qué cerrar si alguien se va o si algo falla.
+
+### 3. Quién la revisa antes de usarla con datos reales
+
+Separa dos fases:
+
+- **Probar** con datos inventados o de prueba: libre, que el equipo experimente.
+- **Usar** con datos reales de clientes, pedidos o empleados: solo después de que alguien con criterio técnico la revise. Qué datos toca, quién puede entrar, qué pasa si falla.
+
+Esa revisión no tiene que ser larga. Lo importante es que exista y que todo el mundo sepa quién la hace.
+
+### 4. Cómo cumplir el RGPD y el AI Act
+
+Si la herramienta trata datos personales, el RGPD se aplica igual que a cualquier otro software: tienes que saber qué datos guarda, dónde y con qué proveedor, y poder borrarlos si alguien lo pide. Lo resumimos en [RGPD en 2026: lo que importa sin lenguaje legal](/blog/gdpr-2026-lo-que-importa-sin-legal-speak).
+
+El Reglamento europeo de IA pide, entre otras cosas, que quien usa IA en la empresa entienda cómo funciona y qué límites tiene. Y si una herramienta toma decisiones sobre personas (por ejemplo, filtrar candidatos), puede entrar en los casos de alto riesgo. Tienes más contexto en [el Reglamento europeo de IA](/blog/reglamento-ia-europeo-2026).
+
+### 5. Quién la mantiene
+
+Toda herramienta que se use cada día necesita un responsable y un mínimo de documentación: qué hace, de dónde saca los datos y cómo se arregla lo básico. Si nadie puede asumirlo, es señal de que esa herramienta tendría que pasar a un desarrollo hecho con más cuidado.
+
+## Cuándo un prototipo tiene que pasar a desarrollo de verdad
+
+Hay señales claras de que una herramienta hecha con IA se ha quedado corta:
+
+- Cada vez la usan más personas y empiezan a pisarse los datos.
+- Tiene que conectarse con el ERP, el CRM o el ecommerce.
+- Si falla, se para un proceso importante.
+- Nadie entiende ya cómo funciona por dentro.
+
+En ese punto no siempre hay que tirarlo todo. A veces basta con ordenar y reforzar lo que hay. Otras, conviene construir una base nueva aprovechando todo lo aprendido con el prototipo. Lo explicamos en [desarrollo de MVP](/desarrollo-mvp) y en [software a medida](/software-a-medida).
+
+## Por dónde empezar
+
+1. Haz inventario: pregunta a tu equipo qué herramientas se ha hecho con IA y qué datos usan.
+2. Elige el sitio común para los datos y crea usuarios propios para las herramientas.
+3. Define quién revisa antes de pasar a datos reales.
+4. Repasa las que ya están en uso con la lista de arriba.
+
+Si no tienes a nadie en la empresa que pueda hacer de criterio técnico, es justo lo que cubre un [CTO externo](/cto-as-a-service): ordenar decisiones técnicas sin frenar al equipo.
+
+**¿Quieres saber qué herramientas de tu equipo conviene ordenar primero?** Reserva el [diagnóstico gratuito de 30 minutos](https://legasint.com/#diagnostico): revisamos cómo trabajáis, detectamos el principal riesgo o cuello de botella y te llevas recomendaciones concretas, sin compromiso.
