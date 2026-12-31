@@ -29,7 +29,7 @@ const content = {
       { title: 'RRHH', description: 'Fichajes, vacaciones, nóminas y evaluación de desempeño.' },
       { title: 'Finanzas y contabilidad', description: 'Tesorería, presupuestos, analítica y cierre contable.' },
     ],
-    processTitle: 'Cómo trabajamos',
+    processTitle: 'Cómo es el desarrollo de un ERP a medida',
     processSubtitle: 'Del análisis inicial a la evolución del sistema, con entregas visibles en cada fase.',
     process: [
       { step: '01', title: 'Análisis', description: 'Mapeamos tus procesos y detectamos qué debe cubrir el ERP.' },
@@ -115,7 +115,7 @@ const content = {
 const esGuide = {
   whatTitle: '¿Qué es un ERP a medida?',
   whatParagraphs: [
-    'Un ERP a medida es un software de gestión hecho para cómo trabaja tu empresa. Reúne pedidos, stock, compras, producción y facturación en un solo sistema, con las pantallas, los campos y las reglas de tu proceso. No compras una licencia y adaptas la empresa al programa: el programa se diseña a partir de tu operación.',
+    'Un ERP a medida es un programa de gestión hecho para cómo trabaja tu empresa. Reúne pedidos, stock, compras, producción y facturación en un solo sistema, con las pantallas, los campos y las reglas de tu proceso. No compras una licencia y adaptas la empresa al programa: el programa se diseña a partir de tu operación.',
     'Lo que cambia en el día a día es que cada dato se escribe una vez. El pedido que registra el equipo comercial llega a almacén, a expedición y a facturación sin que nadie lo vuelva a copiar en otra hoja.',
   ],
   signalsTitle: 'Señales de que tu empresa necesita un ERP a medida',
@@ -134,14 +134,18 @@ const esGuide = {
     { title: 'ERP a medida', description: 'Diseñado para tu proceso. Compensa cuando tu forma de trabajar es lo que te diferencia, necesitas integraciones complejas o no quieres depender de licencias.' },
     { title: 'Conectar lo que ya tienes', description: 'A veces no hace falta un ERP nuevo: basta con que tu ERP, tu ecommerce y tus hojas de cálculo compartan datos. Si es tu caso, te lo diremos.' },
   ],
-  relatedTitle: 'Servicios relacionados',
-  relatedSubtitle: 'Un ERP rara vez trabaja solo. Esto es lo que suele ir a su lado.',
+  relatedTitle: 'Servicios y guías relacionados',
+  relatedSubtitle: 'Un ERP rara vez trabaja solo. Esto es lo que suele ir a su lado, y guías para decidir con calma.',
   related: [
     { href: '/software-a-medida', title: 'Software a medida', description: 'Herramientas internas que no son un ERP: portales de clientes, gestión de pedidos o aplicaciones web para tu equipo.' },
     { href: '/servicios#apis', title: 'APIs e integraciones', description: 'Conecta el ERP con tu ecommerce, tu CRM, bancos o agencias de transporte sin copiar datos a mano.' },
     { href: '/crm-a-medida', title: 'CRM a medida', description: 'Clientes, oportunidades y presupuestos conectados con el ERP, con las etapas de venta de tu equipo.' },
     { href: '/automatizacion-ia', title: 'Automatización e IA', description: 'Lectura de documentos, clasificación de entradas y tareas repetitivas dentro de tus herramientas, con revisión humana donde haga falta.' },
     { href: '/cto-as-a-service', title: 'Consultoría y CTO externo', description: 'Si aún no tienes claro si te conviene un ERP a medida o uno estándar, te ayudamos a decidir con criterio de negocio.' },
+    { href: '/blog/erp-a-medida-vs-estandar-cuando-merece-desarrollar-custom', title: 'Guía: ERP a medida o estándar', description: 'Cuándo tiene sentido cada opción y seis preguntas para decidir.' },
+    { href: '/blog/checklist-partner-erp-a-medida', title: 'Guía: cómo elegir quién desarrolla tu ERP', description: 'Qué preguntar, cómo comparar propuestas y qué señales de alerta evitar.' },
+    { href: '/blog/integraciones-erp-a-medida', title: 'Guía: integrar el ERP con tienda online y CRM', description: 'Qué datos sincronizar, qué sistema manda en cada uno y qué errores evitar.' },
+    { href: '/blog/erp-cloud-a-medida', title: 'Guía: ERP a medida en la nube', description: 'Ventajas, costes que se olvidan y seguridad al alojar tu ERP en la nube.' },
   ],
 };
 
